@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Pendent · Mapa</title>
+<!-- Fuentes: Outfit (UI) y Caveat Brush (logotipo manuscrito) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Leaflet: motor del mapa (sin API key) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --cream:#FFF3E6;          /* fondo header */
+  --orange:#F4510B;         /* acento / pestaña activa */
+  --orange-soft:#FDEBDD;    /* pastillas inactivas */
+  --brown:#3B2323;          /* texto y footer */
+  --glass:rgba(255,255,255,.78);
+  --font:'Outfit',system-ui,sans-serif;
+  --header-h:70px;
+  --footer-h:66px;
+  --radius:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--brown);display:flex;flex-direction:column;background:var(--cream)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ---------- Header ---------- */
+.site-header{height:var(--header-h);flex:none;background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:relative;z-index:1000}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:36px;height:36px}
+.brand-name{font-family:'Caveat Brush',cursive;font-size:24px;line-height:.85;letter-spacing:.3px}
+.brand-name span{display:block;padding-left:8px}
+.main-nav ul{list-style:none;display:flex;align-items:center;gap:28px}
+.main-nav a{font-size:12px;font-weight:600;padding:7px 16px;border-radius:999px;transition:all .3s ease}
+.main-nav a:hover{background:var(--orange-soft)}
+.main-nav a[aria-current="page"]{background:var(--orange);color:#fff}
+.avatar{width:20px;height:20px;border-radius:50%;background:var(--brown);border:0;cursor:pointer;transition:transform .3s ease}
+.avatar:hover{transform:scale(1.15)}
+
+/* ---------- Mapa ---------- */
+main{flex:1;position:relative;min-height:0}
+#map{position:absolute;inset:0;background:#f3f0ee}
+.leaflet-control-zoom{border:0!important;box-shadow:0 2px 10px rgba(59,35,35,.18)!important}
+.leaflet-control-zoom a{color:var(--brown)!important}
+
+/* Panel lateral translúcido */
+.panel{position:absolute;z-index:500;top:48px;left:25px;width:318px;max-height:calc(100% - 96px);overflow:auto;
+  background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-radius:var(--radius);padding:14px 22px 22px;box-shadow:0 8px 30px rgba(59,35,35,.12)}
+.panel-handle{width:30px;height:2px;background:#7b5a52;border-radius:2px;margin:0 auto 18px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;font:500 9.5px var(--font);padding:7px 0;border:0;border-radius:999px;background:var(--orange-soft);color:var(--brown);cursor:pointer;transition:all .3s ease}
+.tab:hover{background:#fbd9bf}
+.tab[aria-selected="true"]{background:var(--orange);color:#fff}
+.panel h2{font-size:10px;font-weight:600;margin-bottom:12px;padding-left:2px}
+.cards{list-style:none;display:flex;flex-direction:column;gap:20px}
+.card{display:flex;gap:10px;cursor:pointer;border-radius:12px;transition:background .3s ease}
+.card:hover{background:rgba(255,255,255,.6)}
+.card img{width:54px;height:54px;border-radius:8px;object-fit:cover;flex:none}
+.card h3{font-size:14px;font-weight:700;line-height:1.1}
+.card address{font-style:normal;font-size:6.5px;line-height:1.35;margin:3px 0 6px}
+.chips{display:flex;gap:6px}
+.chip{font:500 6px var(--font);padding:4px 9px;border:0;border-radius:999px;background:var(--orange-soft);color:var(--brown);cursor:pointer;transition:all .3s ease}
+.chip:hover{background:var(--orange);color:#fff}
+
+/* Buscador flotante */
+.search{position:absolute;z-index:500;top:51px;right:48px;width:300px}
+.search input{width:100%;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.92);padding:0 20px 0 46px;font:500 11px var(--font);color:var(--brown);box-shadow:0 4px 18px rgba(59,35,35,.14);transition:box-shadow .3s ease}
+.search input:focus{outline:2px solid var(--orange);box-shadow:0 6px 22px rgba(59,35,35,.22)}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:16px;height:16px;pointer-events:none}
+.search-msg{font-size:10px;background:#fff;border-radius:12px;padding:8px 14px;margin-top:8px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+
+/* Marcadores */
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--orange);border:3px solid #fff;box-shadow:0 3px 8px rgba(59,35,35,.35)}
+.pin::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.me{width:14px;height:14px;border-radius:50%;background:#4285f4;border:2px solid #fff;box-shadow:0 0 0 6px rgba(66,133,244,.22)}
+
+/* ---------- Footer ---------- */
+.site-footer{height:var(--footer-h);flex:none;background:var(--brown);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:11px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .site-header{padding:0 20px}
+  .search{left:16px;right:16px;width:auto;top:14px}
+  .panel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:42%}
+  .card img{width:64px;height:64px}
+  .card h3{font-size:15px}.card address{font-size:9px}.chip{font-size:9px}.tab{font-size:11px}.panel h2{font-size:12px}
+}
+@media (max-width:480px){.main-nav ul{gap:6px}.brand-name{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Cabecera -->
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Café Pendent, inicio">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#3B2323" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M11 17h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-6Z"/><path d="M25 19h2a3 3 0 0 1 0 6h-2M16 12c0 2 2 2 2 4M20 12c0 2 2 2 2 4" stroke-linecap="round"/></svg>
+    <span class="brand-name">Café<span>Pendent.</span></span>
+  </a>
+  <nav class="main-nav" aria-label="Principal">
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#" aria-current="page">Mapa</a></li>
+      <li><a href="#">Feed</a></li>
+      <li><button class="avatar" aria-label="Perfil de usuario"></button></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Mapa interactivo -->
+  <div id="map" role="application" aria-label="Mapa interactivo de cafeterías"></div>
+
+  <!-- Panel lateral -->
+  <aside class="panel" aria-label="Lugares cercanos">
+    <div class="panel-handle" aria-hidden="true"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true">Cafeterías</button>
+      <button class="tab" role="tab" aria-selected="false">Residencias</button>
+      <button class="tab" role="tab" aria-selected="false">Actividades</button>
+    </div>
+    <h2>Cafeterías cercanas</h2>
+    <ul class="cards" id="cards"></ul>
+  </aside>
+
+  <!-- Buscador -->
+  <form class="search" id="searchForm" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#3B2323" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M10 14l-6 6"/></svg>
+    <input id="q" type="search" placeholder="Cafeterías…" aria-label="Buscar un lugar en el mapa" autocomplete="off">
+    <div class="search-msg" id="msg" role="status"></div>
+  </form>
+</main>
+
+<footer class="site-footer"><small>© 2026 Café Pendent</small></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ---------- Datos de ejemplo (se sustituirán por los reales) ---------- */
+const PALMA = [39.5696, 2.6502];
+const cafes = [
+  {name:'Arabay', addr:'Carrer del Sindicat, 5, 07002 Palma de Illes Balears', ll:[39.5744,2.6527]},
+  {name:'Arabay', addr:'Carrer del Sindicat, 5, 07002 Palma de Illes Balears', ll:[39.5744,2.6527]},
+  {name:'Arabay', addr:'Carrer del Sindicat, 5, 07002 Palma de Illes Balears', ll:[39.5744,2.6527]}
+];
+const IMG = 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=120&h=120&fit=crop';
+
+/* ---------- Mapa (estilo claro tipo Google Maps) ---------- */
+const map = L.map('map',{zoomControl:false}).setView(PALMA,15);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+  maxZoom:20,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+
+const pinIcon = L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[30,30],iconAnchor:[8,30]});
+const meIcon  = L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[14,14]});
+
+/* ---------- Tarjetas + marcadores ---------- */
+const list = document.getElementById('cards');
+cafes.forEach((c,i)=>{
+  const m = L.marker(c.ll,{icon:pinIcon,title:c.name}).addTo(map).bindPopup('<strong>'+c.name+'</strong><br>'+c.addr);
+  const li = document.createElement('li');
+  li.className='card';
+  li.innerHTML = '<img src="'+IMG+'" alt="Interior de la cafetería '+c.name+'">'+
+    '<article><h3>'+c.name+'</h3><address>'+c.addr.replace(', 07002','<br>07002')+'</address>'+
+    '<div class="chips"><button class="chip" type="button">Leer detalles</button><button class="chip" type="button">Apuntarme</button></div></article>';
+  li.addEventListener('click',()=>{map.flyTo(c.ll,17,{duration:.8});m.openPopup();});
+  list.appendChild(li);
+});
+
+/* ---------- Ubicación del usuario (punto azul) ---------- */
+let meMarker = L.marker([39.5737,2.6490],{icon:meIcon,interactive:false}).addTo(map);
+if('geolocation' in navigator){
+  navigator.geolocation.getCurrentPosition(p=>{
+    const ll=[p.coords.latitude,p.coords.longitude];
+    meMarker.setLatLng(ll); map.setView(ll,15);
+  },()=>{},{timeout:6000});
+}
+
+/* ---------- Buscador de ubicaciones (Nominatim / OpenStreetMap) ---------- */
+const form=document.getElementById('searchForm'),q=document.getElementById('q'),msg=document.getElementById('msg');
+let found;
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const term=q.value.trim(); if(!term) return;
+  msg.style.display='block'; msg.textContent='Buscando…';
+  try{
+    const b=map.getBounds();
+    const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=es&q='+encodeURIComponent(term)+
+      '&viewbox='+[b.getWest(),b.getNorth(),b.getEast(),b.getSouth()].join(',');
+    const r=await (await fetch(url)).json();
+    if(!r.length){msg.textContent='No se encontró «'+term+'». Prueba con otro nombre o dirección.';return;}
+    const ll=[+r[0].lat,+r[0].lon];
+    if(found) map.removeLayer(found);
+    found=L.marker(ll,{icon:pinIcon}).addTo(map).bindPopup(r[0].display_name).openPopup();
+    map.flyTo(ll,17,{duration:.8});
+    msg.style.display='none';
+  }catch(err){msg.textContent='No se pudo buscar. Revisa tu conexión.';}
+});
+
+/* Pestañas (solo estado visual por ahora) */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+}));
+</script>
+</body>
+</html>
