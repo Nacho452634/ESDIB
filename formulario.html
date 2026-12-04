@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario de inscripción · Café Pendent</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="formulario.css">
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <a class="logo" href="index.html" aria-label="Café Pendent, ir al inicio">
+      <svg class="logo__icono" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14 19h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M30 21h2a3 3 0 0 1 0 6h-2" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span class="logo__texto">
+        <span class="logo__cafe">Café</span>
+        <span class="logo__pendent">Pendent.</span>
+      </span>
+    </a>
+
+    <nav class="menu" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mapa.html" aria-current="page">Mapa</a></li>
+        <li><a href="feed.html">Feed</a></li>
+      </ul>
+      <span class="menu__avatar" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="contenido">
+    <h1 class="titulo">Formulario<br>de inscripción</h1>
+
+    <div class="rejilla">
+
+      <!-- Columna izquierda: queda fija (sticky) al hacer scroll -->
+      <aside class="panel">
+        <p>
+          En este proyecto se ha realizado una serie de collages creados
+          manualmente con el objetivo de explorar un tema y una estética concreta.
+        </p>
+        <!-- Si quieres una imagen de fondo, añade aquí un <img> -->
+      </aside>
+
+      <!-- Columna derecha: el formulario baja con el scroll -->
+      <form class="formulario" action="#" method="post">
+
+        <div class="campo">
+          <label class="sr-only" for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label class="sr-only" for="edad">Edad</label>
+            <input type="number" id="edad" name="edad" placeholder="Edad" min="0" required>
+          </div>
+          <div class="campo">
+            <label class="sr-only" for="genero">Género</label>
+            <input type="text" id="genero" name="genero" placeholder="Género">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Lugar y actividad</legend>
+          <div class="fila">
+            <div class="campo">
+              <label class="sr-only" for="lugar">Lugar</label>
+              <input type="text" id="lugar" name="lugar" placeholder="Lugar">
+            </div>
+            <div class="campo">
+              <label class="sr-only" for="actividad">Actividad</label>
+              <input type="text" id="actividad" name="actividad" placeholder="Actividad">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Selecciona una fecha</legend>
+          <div class="campo">
+            <label class="sr-only" for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contacto</legend>
+          <div class="campo">
+            <label class="sr-only" for="gmail">Gmail</label>
+            <input type="email" id="gmail" name="gmail" placeholder="Gmail" required>
+          </div>
+          <div class="campo">
+            <label class="sr-only" for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono">
+          </div>
+        </fieldset>
+
+        <div class="acciones">
+          <button type="submit" class="boton">Aceptar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- PIE -->
+  <footer class="pie"></footer>
+
+</body>
+</html>
