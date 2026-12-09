@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Pendent · Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="Café Pendent, inicio">
+      <svg class="logo__icon" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M11 15h14v6.5a6.5 6.5 0 0 1-6.5 6.5h-1A6.5 6.5 0 0 1 11 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M25 17h2.2a3 3 0 0 1 0 6H24.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo__text">Cafè<br>Pendent.</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        <li><a class="nav__link is-active" href="index.html" aria-current="page">Inicio</a></li>
+        <li><a class="nav__link" href="mapa.html">Mapa</a></li>
+        <li><a class="nav__link" href="formulario.html">Formulario</a></li>
+      </ul>
+      <a class="nav__avatar" href="perfil.html" aria-label="Mi perfil"></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HOLA (HERO) ============ -->
+    <section class="hero">
+      <div class="hero__image" style="background-image: url('img/hero.jpg');">
+        <div class="hero__content">
+          <h1 class="hero__title">Hola!</h1>
+          <p class="hero__text">
+            Café Pendent une a personas de distintas generaciones alrededor de algo tan sencillo
+            como un café. Encuentra planes cerca de ti, apúntate a una actividad y conoce a
+            alguien nuevo con quien compartirla.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE NOSOTROS ============ -->
+    <!-- Página únicamente informativa: los marcos solo contienen imágenes -->
+    <section class="about section section--cream" id="sobre-nosotros">
+      <div class="container about__grid">
+        <div class="about__intro">
+          <h2 class="section__title">Sobre nosotros</h2>
+          <p class="section__text">
+            Nacimos con una idea: que nadie tenga que pasear, charlar o tomar un café a solas
+            si no quiere. Proponemos planes sencillos en espacios públicos y cafeterías de la
+            ciudad para que jóvenes y mayores compartan su tiempo, sus historias y sus aficiones.
+          </p>
+        </div>
+
+        <figure class="frame frame--pasear" style="background-image: url('img/pasear.jpg');">
+          <figcaption class="frame__label">Pasear</figcaption>
+        </figure>
+
+        <figure class="frame frame--jugar" style="background-image: url('img/jugar.jpg');">
+          <figcaption class="frame__label">Jugar</figcaption>
+        </figure>
+
+        <figure class="frame frame--charlar" style="background-image: url('img/charlar.jpg');">
+          <figcaption class="frame__label">Charlar</figcaption>
+        </figure>
+
+        <figure class="frame frame--comer" style="background-image: url('img/comer.jpg');">
+          <figcaption class="frame__label">Comer</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ¿QUÉ TE APETECE HACER? ============ -->
+    <!-- Tres sugerencias semanales de espacios públicos con actividades -->
+    <section class="activities section" id="actividades">
+      <div class="container">
+        <header class="section__header section__header--center">
+          <h2 class="section__title">¿Qué te apetece hacer?</h2>
+          <p class="section__text">
+            Cada semana seleccionamos tres planes en espacios públicos que organizan actividades
+            de entretenimiento: exposiciones temporales, talleres, conciertos o visitas guiadas.
+            Elige el que más te guste y apúntate.
+          </p>
+        </header>
+
+        <div class="activities__grid">
+          <article class="activity">
+            <div class="activity__image" style="background-image: url('img/actividad-1.jpg');"></div>
+            <h3 class="activity__title">CaixaForum</h3>
+            <div class="activity__footer">
+              <p class="activity__text">Exposición temporal con visita guiada en grupo, seguida de un café en la terraza.</p>
+              <a class="btn-circle" href="formulario.html?actividad=caixaforum-1" aria-label="Apuntarme a la actividad en CaixaForum">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="activity">
+            <div class="activity__image" style="background-image: url('img/actividad-2.jpg');"></div>
+            <h3 class="activity__title">CaixaForum</h3>
+            <div class="activity__footer">
+              <p class="activity__text">Taller creativo abierto a todas las edades. No hace falta experiencia previa.</p>
+              <a class="btn-circle" href="formulario.html?actividad=caixaforum-2" aria-label="Apuntarme a la actividad en CaixaForum">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="activity">
+            <div class="activity__image" style="background-image: url('img/actividad-3.jpg');"></div>
+            <h3 class="activity__title">CaixaForum</h3>
+            <div class="activity__footer">
+              <p class="activity__text">Ciclo de cine y coloquio para charlar después de la película.</p>
+              <a class="btn-circle" href="formulario.html?actividad=caixaforum-3" aria-label="Apuntarme a la actividad en CaixaForum">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAFETERÍAS DE LA SEMANA ============ -->
+    <!-- Carrusel automático (derecha a izquierda) con las cafeterías mejor valoradas -->
+    <section class="cafes section" id="cafeterias">
+      <div class="container section__header section__header--split">
+        <div>
+          <h2 class="section__title">Cafeterías de la semana</h2>
+          <p class="section__text">
+            Las cafeterías mejor valoradas y más concurridas por la comunidad de Café Pendent
+            esta semana. Sitios tranquilos, accesibles y perfectos para quedar.
+          </p>
+        </div>
+        <div class="carousel-controls">
+          <button class="btn-circle btn-circle--prev" type="button" data-target="cafes-track" data-dir="-1" aria-label="Cafetería anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="btn-circle" type="button" data-target="cafes-track" data-dir="1" aria-label="Cafetería siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel carousel--bleed" id="cafes-track" data-autoplay="4000">
+        <a class="cafe carousel__item" href="mapa.html?lugar=1" style="background-image: url('img/cafe-1.jpg');"><span class="cafe__name">Nombre del lugar</span></a>
+        <a class="cafe carousel__item" href="mapa.html?lugar=2" style="background-image: url('img/cafe-2.jpg');"><span class="cafe__name">Nombre del lugar</span></a>
+        <a class="cafe carousel__item" href="mapa.html?lugar=3" style="background-image: url('img/cafe-3.jpg');"><span class="cafe__name">Nombre del lugar</span></a>
+        <a class="cafe carousel__item" href="mapa.html?lugar=4" style="background-image: url('img/cafe-4.jpg');"><span class="cafe__name">Nombre del lugar</span></a>
+        <a class="cafe carousel__item" href="mapa.html?lugar=5" style="background-image: url('img/cafe-5.jpg');"><span class="cafe__name">Nombre del lugar</span></a>
+        <a class="cafe carousel__item" href="mapa.html?lugar=6" style="background-image: url('img/cafe-6.jpg');"><span class="cafe__name">Nombre del lugar</span></a>
+      </div>
+    </section>
+
+    <!-- ============ PERFILES RECOMENDADOS ============ -->
+    <!-- Fichas desplegables con datos de contacto + casilla para guardar el perfil -->
+    <section class="profiles section section--cream" id="perfiles">
+      <div class="container">
+        <div class="section__header section__header--split">
+          <div>
+            <h2 class="section__title">Perfiles recomendados</h2>
+            <p class="section__text">
+              Personas que se han apuntado a las mismas actividades que tú. Despliega su ficha
+              para ver sus datos de contacto y marca la casilla para guardarlas en tu perfil.
+            </p>
+          </div>
+          <div class="carousel-controls">
+            <button class="btn-circle btn-circle--prev" type="button" data-target="profiles-track" data-dir="-1" aria-label="Perfiles anteriores">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="btn-circle" type="button" data-target="profiles-track" data-dir="1" aria-label="Más perfiles">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel carousel--profiles" id="profiles-track">
+
+          <article class="profile carousel__item" data-profile-id="carmen">
+            <div class="profile__image" style="background-image: url('img/perfil-1.jpg');">
+              <label class="profile__save">
+                <input type="checkbox" aria-label="Guardar el perfil de Carmen">
+              </label>
+            </div>
+            <div class="profile__body">
+              <h3 class="profile__name">Carmen</h3>
+              <p class="profile__text">Jubilada, le encanta pasear por el Retiro y hablar de libros.</p>
+              <div class="profile__details" id="detalles-carmen" hidden>
+                <dl>
+                  <dt>Email</dt><dd><a href="mailto:carmen@ejemplo.com">carmen@ejemplo.com</a></dd>
+                  <dt>Teléfono</dt><dd><a href="tel:+34600000001">600 000 001</a></dd>
+                  <dt>Actividad</dt><dd>CaixaForum · Exposición</dd>
+                  <dt>Disponibilidad</dt><dd>Mañanas entre semana</dd>
+                  <dt>Intereses</dt><dd>Pasear, charlar</dd>
+                </dl>
+              </div>
+              <button class="profile__toggle" type="button" aria-expanded="false" aria-controls="detalles-carmen" aria-label="Ver la información de Carmen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="profile carousel__item" data-profile-id="javier">
+            <div class="profile__image" style="background-image: url('img/perfil-2.jpg');">
+              <label class="profile__save">
+                <input type="checkbox" aria-label="Guardar el perfil de Javier">
+              </label>
+            </div>
+            <div class="profile__body">
+              <h3 class="profile__name">Javier</h3>
+              <p class="profile__text">Estudiante de arquitectura, busca compañía para ir a exposiciones.</p>
+              <div class="profile__details" id="detalles-javier" hidden>
+                <dl>
+                  <dt>Email</dt><dd><a href="mailto:javier@ejemplo.com">javier@ejemplo.com</a></dd>
+                  <dt>Teléfono</dt><dd><a href="tel:+34600000002">600 000 002</a></dd>
+                  <dt>Actividad</dt><dd>CaixaForum · Taller</dd>
+                  <dt>Disponibilidad</dt><dd>Tardes y fines de semana</dd>
+                  <dt>Intereses</dt><dd>Arte, comer</dd>
+                </dl>
+              </div>
+              <button class="profile__toggle" type="button" aria-expanded="false" aria-controls="detalles-javier" aria-label="Ver la información de Javier">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="profile carousel__item" data-profile-id="antonio">
+            <div class="profile__image" style="background-image: url('img/perfil-3.jpg');">
+              <label class="profile__save">
+                <input type="checkbox" aria-label="Guardar el perfil de Antonio">
+              </label>
+            </div>
+            <div class="profile__body">
+              <h3 class="profile__name">Antonio</h3>
+              <p class="profile__text">Gran jugador de ajedrez y dominó. Siempre con buen humor.</p>
+              <div class="profile__details" id="detalles-antonio" hidden>
+                <dl>
+                  <dt>Email</dt><dd><a href="mailto:antonio@ejemplo.com">antonio@ejemplo.com</a></dd>
+                  <dt>Teléfono</dt><dd><a href="tel:+34600000003">600 000 003</a></dd>
+                  <dt>Actividad</dt><dd>CaixaForum · Cine</dd>
+                  <dt>Disponibilidad</dt><dd>Todos los días</dd>
+                  <dt>Intereses</dt><dd>Jugar, charlar</dd>
+                </dl>
+              </div>
+              <button class="profile__toggle" type="button" aria-expanded="false" aria-controls="detalles-antonio" aria-label="Ver la información de Antonio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="profile carousel__item" data-profile-id="lucia">
+            <div class="profile__image" style="background-image: url('img/perfil-4.jpg');">
+              <label class="profile__save">
+                <input type="checkbox" aria-label="Guardar el perfil de Lucía">
+              </label>
+            </div>
+            <div class="profile__body">
+              <h3 class="profile__name">Lucía</h3>
+              <p class="profile__text">Le gusta cocinar y descubrir cafeterías nuevas por el barrio.</p>
+              <div class="profile__details" id="detalles-lucia" hidden>
+                <dl>
+                  <dt>Email</dt><dd><a href="mailto:lucia@ejemplo.com">lucia@ejemplo.com</a></dd>
+                  <dt>Teléfono</dt><dd><a href="tel:+34600000004">600 000 004</a></dd>
+                  <dt>Actividad</dt><dd>CaixaForum · Exposición</dd>
+                  <dt>Disponibilidad</dt><dd>Fines de semana</dd>
+                  <dt>Intereses</dt><dd>Comer, pasear</dd>
+                </dl>
+              </div>
+              <button class="profile__toggle" type="button" aria-expanded="false" aria-controls="detalles-lucia" aria-label="Ver la información de Lucía">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="profile carousel__item" data-profile-id="pilar">
+            <div class="profile__image" style="background-image: url('img/perfil-5.jpg');">
+              <label class="profile__save">
+                <input type="checkbox" aria-label="Guardar el perfil de Pilar">
+              </label>
+            </div>
+            <div class="profile__body">
+              <h3 class="profile__name">Pilar</h3>
+              <p class="profile__text">Antigua profesora de música. Disfruta de los conciertos al aire libre.</p>
+              <div class="profile__details" id="detalles-pilar" hidden>
+                <dl>
+                  <dt>Email</dt><dd><a href="mailto:pilar@ejemplo.com">pilar@ejemplo.com</a></dd>
+                  <dt>Teléfono</dt><dd><a href="tel:+34600000005">600 000 005</a></dd>
+                  <dt>Actividad</dt><dd>CaixaForum · Taller</dd>
+                  <dt>Disponibilidad</dt><dd>Mañanas</dd>
+                  <dt>Intereses</dt><dd>Música, charlar</dd>
+                </dl>
+              </div>
+              <button class="profile__toggle" type="button" aria-expanded="false" aria-controls="detalles-pilar" aria-label="Ver la información de Pilar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="profile carousel__item" data-profile-id="marcos">
+            <div class="profile__image" style="background-image: url('img/perfil-6.jpg');">
+              <label class="profile__save">
+                <input type="checkbox" aria-label="Guardar el perfil de Marcos">
+              </label>
+            </div>
+            <div class="profile__body">
+              <h3 class="profile__name">Marcos</h3>
+              <p class="profile__text">Voluntario los fines de semana. Siempre dispuesto a un paseo largo.</p>
+              <div class="profile__details" id="detalles-marcos" hidden>
+                <dl>
+                  <dt>Email</dt><dd><a href="mailto:marcos@ejemplo.com">marcos@ejemplo.com</a></dd>
+                  <dt>Teléfono</dt><dd><a href="tel:+34600000006">600 000 006</a></dd>
+                  <dt>Actividad</dt><dd>CaixaForum · Cine</dd>
+                  <dt>Disponibilidad</dt><dd>Sábados y domingos</dd>
+                  <dt>Intereses</dt><dd>Pasear, jugar</dd>
+                </dl>
+              </div>
+              <button class="profile__toggle" type="button" aria-expanded="false" aria-controls="detalles-marcos" aria-label="Ver la información de Marcos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo logo--light" href="index.html" aria-label="Café Pendent, inicio">
+        <svg class="logo__icon" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M11 15h14v6.5a6.5 6.5 0 0 1-6.5 6.5h-1A6.5 6.5 0 0 1 11 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M25 17h2.2a3 3 0 0 1 0 6H24.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__text">Cafè<br>Pendent.</span>
+      </a>
+      <ul class="footer__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="mapa.html">Mapa</a></li>
+        <li><a href="feed.html">Feed</a></li>
+        <li><a href="perfil.html">Mi perfil</a></li>
+      </ul>
+      <p class="footer__copy">© 2026 Café Pendent</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

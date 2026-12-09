@@ -1,0 +1,773 @@
+/* =========================================================
+   CAFÉ PENDENT · Estilos de la página de inicio
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+  --cream: #fdf4ee;
+  --white: #ffffff;
+  --maroon: #4d0c10;
+  --maroon-dark: #3e080c;
+  --coral: #e5694f;
+  --coral-dark: #cf5539;
+  --text: #2b2223;
+  --muted: #5d5253;
+  --placeholder: #e1e1e1;
+  --toggle: #7b7b7b;
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --shadow-frame: 0 4px 0 rgba(0, 0, 0, 0.07), 0 6px 14px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 6px 18px rgba(77, 12, 16, 0.08);
+
+  --container: 1120px;
+  --gutter: 24px;
+  --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Caveat", cursive;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3, p, figure, dl, dd {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Secciones genéricas ---------- */
+.section {
+  padding-block: 110px;
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.section__header {
+  margin-bottom: 56px;
+}
+
+.section__header--center {
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.section__header--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.section__header--split > div:first-child {
+  max-width: 620px;
+}
+
+.section__title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--maroon);
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+.section__text {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+.section__header--center .section__text {
+  margin-inline: auto;
+}
+
+/* ---------- Botón circular (flecha) ---------- */
+.btn-circle {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--coral);
+  display: inline-grid;
+  place-items: center;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-circle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-circle:hover {
+  background: var(--coral-dark);
+  transform: translateY(-2px);
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   CABECERA
+   ========================================================= */
+.header {
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 44px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--maroon);
+}
+
+.logo__icon {
+  width: 44px;
+  height: 44px;
+}
+
+.logo__text {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 0.85;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(620px, 60%);
+  padding: 8px 12px;
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.nav__list {
+  display: flex;
+  gap: 8px;
+}
+
+.nav__link {
+  display: block;
+  padding: 7px 22px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav__link:hover {
+  background: var(--cream);
+}
+
+.nav__link.is-active {
+  background: var(--coral);
+  color: var(--white);
+}
+
+.nav__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--placeholder) center / cover no-repeat;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   HERO · HOLA!
+   ========================================================= */
+.hero {
+  background: var(--cream);
+  padding: 0 44px 44px;
+}
+
+.hero__image {
+  position: relative;
+  min-height: 600px;
+  border-radius: var(--radius-lg);
+  background-color: #6b7c5c;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Degradado para que el texto se lea sobre la foto */
+.hero__image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0) 70%);
+}
+
+.hero__content {
+  position: relative;
+  max-width: 380px;
+  padding: 0 0 100px 64px;
+  color: var(--white);
+}
+
+.hero__title {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.hero__text {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   SOBRE NOSOTROS
+   ========================================================= */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.85fr;
+  grid-template-rows: 270px 240px;
+  gap: 16px;
+  grid-template-areas:
+    "intro   pasear jugar"
+    "charlar comer  jugar";
+}
+
+.about__intro {
+  grid-area: intro;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 24px 24px 0;
+}
+
+.frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  background-color: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-frame);
+  display: flex;
+  align-items: flex-end;
+  padding: 22px 24px;
+  overflow: hidden;
+}
+
+.frame__label {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #1c1c1c;
+}
+
+.frame--pasear  { grid-area: pasear; }
+.frame--jugar   { grid-area: jugar; padding-bottom: 50px; }
+.frame--charlar { grid-area: charlar; padding-left: 40px; }
+.frame--comer   { grid-area: comer; justify-content: center; }
+
+/* =========================================================
+   ¿QUÉ TE APETECE HACER?
+   ========================================================= */
+.activities__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.activity__image {
+  aspect-ratio: 1 / 1.05;
+  border-radius: var(--radius-md);
+  background-color: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-frame);
+  margin-bottom: 30px;
+}
+
+.activity__title {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--maroon);
+  margin-bottom: 18px;
+}
+
+.activity__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.activity__text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: 210px;
+}
+
+/* =========================================================
+   CARRUSEL (genérico)
+   ========================================================= */
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 12px; /* deja ver la sombra */
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Carrusel que ocupa todo el ancho de la pantalla */
+.carousel--bleed {
+  --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+}
+
+/* =========================================================
+   CAFETERÍAS DE LA SEMANA
+   ========================================================= */
+.cafes .section__header {
+  margin-bottom: 64px;
+}
+
+.cafe {
+  width: 380px;
+  height: 260px;
+  border-radius: var(--radius-md);
+  background-color: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-frame);
+  display: flex;
+  align-items: flex-end;
+  padding: 22px 26px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+
+.cafe:hover {
+  transform: translateY(-4px);
+}
+
+.cafe__name {
+  position: relative;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+/* =========================================================
+   PERFILES RECOMENDADOS
+   ========================================================= */
+.carousel--profiles {
+  align-items: flex-start;
+}
+
+.carousel--profiles .carousel__item {
+  width: calc((100% - 3 * 20px) / 4);
+}
+
+.profile {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-frame);
+  overflow: hidden;
+}
+
+.profile__image {
+  position: relative;
+  aspect-ratio: 1 / 0.82;
+  background-color: var(--placeholder);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Casilla para guardar el perfil */
+.profile__save {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  cursor: pointer;
+}
+
+.profile__save input {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s;
+}
+
+.profile__save input::after {
+  content: "";
+  width: 7px;
+  height: 13px;
+  border: solid var(--white);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+  opacity: 0;
+}
+
+.profile__save input:checked {
+  background: var(--coral);
+}
+
+.profile__save input:checked::after {
+  opacity: 1;
+}
+
+.profile__body {
+  position: relative;
+  padding: 22px 22px 70px;
+}
+
+.profile__name {
+  font-size: 1rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.profile__text {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Información desplegable */
+.profile__details {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eee3dc;
+  font-size: 0.78rem;
+  animation: reveal 0.25s ease;
+}
+
+.profile__details dl {
+  display: grid;
+  gap: 8px;
+}
+
+.profile__details dt {
+  font-weight: 800;
+  color: var(--maroon);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.profile__details dd {
+  color: var(--text);
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.profile__details a {
+  color: var(--coral-dark);
+  font-weight: 700;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Botón + */
+.profile__toggle {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: var(--toggle);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s;
+}
+
+.profile__toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform 0.25s;
+}
+
+.profile__toggle:hover {
+  background: var(--maroon);
+}
+
+.profile__toggle[aria-expanded="true"] {
+  background: var(--coral);
+}
+
+.profile__toggle[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+
+/* =========================================================
+   PIE DE PÁGINA
+   ========================================================= */
+.footer {
+  background: var(--maroon);
+  color: #f5dcd5;
+  padding-block: 90px 60px;
+  min-height: 340px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.logo--light {
+  color: var(--white);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-weight: 700;
+}
+
+.footer__links a {
+  text-decoration: none;
+}
+
+.footer__links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer__copy {
+  width: 100%;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  padding-top: 40px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1000px) {
+  .carousel--profiles .carousel__item {
+    width: calc((100% - 2 * 20px) / 3);
+  }
+}
+
+@media (max-width: 900px) {
+  .header,
+  .hero {
+    padding-inline: var(--gutter);
+  }
+
+  .nav {
+    width: auto;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 240px 240px;
+    grid-template-areas:
+      "intro   intro"
+      "pasear  jugar"
+      "charlar comer";
+  }
+
+  .frame--jugar {
+    padding-bottom: 22px;
+  }
+
+  .activities__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carousel--profiles .carousel__item {
+    width: calc((100% - 20px) / 2);
+  }
+
+  .cafe {
+    width: 320px;
+    height: 230px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 72px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav__link {
+    padding: 7px 14px;
+  }
+
+  .hero__image {
+    min-height: 460px;
+  }
+
+  .hero__content {
+    padding: 0 24px 48px;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-auto-rows: 220px;
+    grid-template-areas:
+      "intro"
+      "pasear"
+      "charlar"
+      "comer"
+      "jugar";
+  }
+
+  .about__intro {
+    padding: 0 0 16px;
+  }
+
+  .frame--charlar,
+  .frame--comer {
+    padding-left: 24px;
+    justify-content: flex-start;
+  }
+
+  .activities__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .section__header--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cafe {
+    width: 78vw;
+    height: 210px;
+  }
+
+  .carousel--profiles .carousel__item {
+    width: 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .carousel {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
