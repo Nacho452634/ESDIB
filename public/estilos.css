@@ -851,6 +851,28 @@ button {
   outline-offset: 2px;
 }
 
+/* Aviso tras enviar el formulario */
+.form-mensaje {
+  margin: 0.5rem 0 0;
+  padding: 0.8rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radio-campo);
+  box-shadow: var(--sombra);
+  background: #eef6ee;
+  color: #24572b;
+}
+
+.form-mensaje.is-error {
+  background: #fbecea;
+  color: var(--maroon);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .acciones {
   display: flex;
   justify-content: flex-end;

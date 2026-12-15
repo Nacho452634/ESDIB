@@ -53,7 +53,7 @@
       </aside>
 
       <!-- Columna derecha: el formulario baja con el scroll -->
-      <form class="formulario" action="#" method="post">
+      <form class="formulario" id="form-inscripcion" action="/api/inscripciones" method="post">
 
         <div class="campo">
           <label class="sr-only" for="nombre">Nombre</label>
@@ -105,8 +105,10 @@
           </div>
         </fieldset>
 
+        <p id="form-mensaje" class="form-mensaje" role="status" aria-live="polite" hidden></p>
+
         <div class="acciones">
-          <button type="submit" class="boton">Aceptar</button>
+          <button type="submit" class="boton" id="form-boton">Aceptar</button>
         </div>
       </form>
     </div>
@@ -114,6 +116,8 @@
 
   <!-- PIE -->
   <footer class="pie"></footer>
+
+  <script src="formulario.js"></script>
 
 </body>
 </html>

@@ -11,7 +11,19 @@ import { BlobServiceClient } from '@azure/storage-blob';
 dotenv.config();
 
 //Configuraciones de entorno
-const { MONGODB_URI, MONGODB_DB, port = process.env.PORT || 4000, AZURE_STORAGE_CONNECTION_STRING, AZURE_BLOB_CONTAINER, AZURE_STORAGE_ACCOUNT, AZURE_SAS_TOKEN } = process.env;
+// En Azure no existe el .env: estas variables se configuran en
+// App Service > Configuración > Variables de entorno.
+const { MONGODB_URI, AZURE_STORAGE_ACCOUNT } = process.env;
+const MONGODB_DB = process.env.MONGODB_DB || process.env.MONGO_DB;
+const AZURE_BLOB_CONTAINER = process.env.AZURE_BLOB_CONTAINER;
+const AZURE_SAS_TOKEN = (process.env.AZURE_SAS_TOKEN || '').replace(/^\?/, '');
+// Azure asigna el puerto en process.env.PORT
+const port = process.env.PORT || 4000;
+
+const faltan = ['MONGODB_URI', 'AZURE_STORAGE_ACCOUNT', 'AZURE_SAS_TOKEN', 'AZURE_BLOB_CONTAINER']
+  .filter((k) => !process.env[k]);
+if (!MONGODB_DB) faltan.push('MONGODB_DB');
+if (faltan.length) console.warn('⚠️ Faltan variables de entorno:', faltan.join(', '));
 
 // // Verificar si falta algo crítico
 // if (!MONGODB_URI || !MONGODB_DB || !AZURE_STORAGE_CONNECTION_STRING || !AZURE_BLOB_CONTAINER || !AZURE_STORAGE_ACCOUNT || !AZURE_SAS_TOKEN) {
@@ -19,12 +31,11 @@ const { MONGODB_URI, MONGODB_DB, port = process.env.PORT || 4000, AZURE_STORAGE_
 //   process.exit(1);
 // }
 
-// Cliente de Azure Blob
-const blobService = new BlobServiceClient(
-  `https://${AZURE_STORAGE_ACCOUNT}.blob.core.windows.net?${AZURE_SAS_TOKEN}`
-);
-
-const container = blobService.getContainerClient(AZURE_BLOB_CONTAINER);
+// Cliente de Azure Blob (solo si está configurado, para no tumbar el servidor)
+const container = (AZURE_STORAGE_ACCOUNT && AZURE_SAS_TOKEN && AZURE_BLOB_CONTAINER)
+  ? new BlobServiceClient(`https://${AZURE_STORAGE_ACCOUNT}.blob.core.windows.net?${AZURE_SAS_TOKEN}`)
+      .getContainerClient(AZURE_BLOB_CONTAINER)
+  : null;
 
 const app = express();
 
@@ -39,13 +50,18 @@ app.use(helmet({
     useDefaults: true,
     directives: {
       "default-src": ["'self'"],
-      "connect-src": ["'self'", "http://127.0.0.1:4000", "https://esdibdemo.azurewebsites.net"],
-      "img-src": ["'self'", "https:", "data:", "https://esdibstorage.blob.core.windows.net"],
+      // unpkg = Leaflet; 'unsafe-inline' = script del mapa dentro de mapa.html
+      "script-src": ["'self'", "'unsafe-inline'", "https://unpkg.com"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://unpkg.com", "https://fonts.googleapis.com"],
+      "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+      "connect-src": ["'self'", "http://127.0.0.1:4000", "https://cafependent-h6g5h3cnhugvfbc0.spaincentral-01.azurewebsites.net", "https://nominatim.openstreetmap.org"],
+      "img-src": ["'self'", "https:", "data:"],
     }
   }
 }));
 app.use(cors({ origin: true, credentials: true })); // Habilitar CORS
 app.use(express.json()); // Parsear JSON
+app.use(express.urlencoded({ extended: true })); // Parsear formularios HTML
 app.use(morgan('dev')); // Logs HTTP
 import multer from 'multer';
 import crypto from 'crypto';
@@ -55,6 +71,12 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Si MongoDB aún no está conectado, la API responde 503 en vez de romperse
+app.use('/api', (req, res, next) => {
+  if (!db) return res.status(503).json({ error: 'Base de datos no disponible' });
+  next();
+});
 
 
 // Configurar Multer para la subida de imágenes
@@ -151,6 +173,7 @@ app.post('/api/pets', upload.array('files', 10), async (req, res) => {
 
     // 2) Sube imágenes bajo carpeta del _id
     const files = Array.isArray(req.files) ? req.files : [];
+    if (files.length && !container) throw new Error('Azure Blob Storage no está configurado');
     const photos = [];
     for (const f of files) {
       const ext = extFromMime(f.mimetype);
@@ -229,8 +252,58 @@ app.put('/api/pets/:id', async (req, res) => {
   }
 });
 
+//Normalizar los datos del formulario de inscripción antes de guardarlos.
+function normalizeInscripcionPayload(body) {
+  const { nombre, edad, genero, lugar, actividad, fecha, gmail, telefono } = body;
+  if (!nombre || !gmail) throw new Error('Los campos "nombre" y "gmail" son obligatorios');
+  const email = String(gmail).trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('El campo "gmail" no es un correo válido');
+  return {
+    nombre: String(nombre).trim(),
+    edad: parseIntegerField(edad, 'edad'),
+    genero: genero ? String(genero).trim() : null,
+    lugar: lugar ? String(lugar).trim() : null,
+    actividad: actividad ? String(actividad).trim() : null,
+    fecha: parseDateField(fecha, 'fecha'),
+    gmail: email,
+    telefono: telefono ? String(telefono).trim() : null,
+  };
+}
+
+// ===== Formulario de inscripción (formulario.html) =====
+//GET: Listar todas las inscripciones
+app.get('/api/inscripciones', async (req, res) => {
+  try {
+    const inscripciones = await db.collection('inscripciones')
+      .find({})
+      .sort({ _id: -1 })
+      .toArray();
+    res.json(inscripciones);
+  } catch (err) {
+    console.error('Error en GET /api/inscripciones:', err);
+    res.status(500).json({ error: 'Error al obtener inscripciones' });
+  }
+});
+
+//POST: Crear una inscripción desde el formulario
+app.post('/api/inscripciones', async (req, res) => {
+  // Si llega desde fetch (formulario.js) respondemos JSON;
+  // si llega como envío normal del <form> (sin JS) volvemos al formulario.
+  const quiereJson = req.is('application/json');
+  try {
+    const doc = { ...normalizeInscripcionPayload(req.body), creadoEn: new Date() };
+    const result = await db.collection('inscripciones').insertOne(doc);
+    if (!quiereJson) return res.redirect(303, '/formulario.html?enviado=1');
+    res.status(201).json({ _id: result.insertedId, ...doc });
+  } catch (err) {
+    console.error('POST /api/inscripciones error:', err);
+    if (!quiereJson) return res.status(400).send(err.message || 'Error al guardar la inscripción');
+    res.status(400).json({ error: err.message || 'Error al guardar la inscripción' });
+  }
+});
+
 //Comprobador para saber si el servidor responde
-app.get('/health', (req, res) => res.json({ ok: true }));
+app.get('/health', (req, res) => res.json({ ok: true, mongo: Boolean(db), blob: Boolean(container) }));
 
 // Devuelve fotos de una mascota
 app.get('/api/pets/:id/photos', async (req, res) => {
@@ -245,15 +318,24 @@ app.get('/api/pets/:id/photos', async (req, res) => {
   }
 });
 
-// Arranque
-connectToMongo()
-  .then(() => {
-    app.listen(port, () => console.log(`🚀 API escuchando en http://localhost:${port}`));
-  })
-  .catch((err) => {
-    console.error('No se pudo conectar a MongoDB:', err);
-    process.exit(1);
-  });
+// Arranque: primero se abre el puerto (Azure necesita que responda rápido)
+// y después se conecta a MongoDB, reintentando si falla.
+app.listen(port, () => console.log(`🚀 Servidor escuchando en http://localhost:${port}`));
+
+async function connectWithRetry() {
+  if (!MONGODB_URI || !MONGODB_DB) {
+    console.error('No se conecta a MongoDB: faltan MONGODB_URI / MONGODB_DB');
+    return;
+  }
+  try {
+    await connectToMongo();
+  } catch (err) {
+    console.error('No se pudo conectar a MongoDB, reintento en 15 s:', err.message);
+    await client?.close().catch(() => {});
+    setTimeout(connectWithRetry, 15000);
+  }
+}
+connectWithRetry();
 
 // Cierre
 process.on('SIGINT', async () => {

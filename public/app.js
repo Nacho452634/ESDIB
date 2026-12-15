@@ -1,6 +1,7 @@
 //CONFIG
-    const API_BASE = 'http://127.0.0.1:4000/api'; //Backend de forma local
-    // const API_BASE = 'https://esdibdemo.azurewebsites.net/api'; //Backend para azure
+    // Misma URL que la página: funciona en local (http://localhost:4000) y en Azure
+    // (https://cafependent-h6g5h3cnhugvfbc0.spaincentral-01.azurewebsites.net)
+    const API_BASE = '/api';
 
     // Estado
     let editingId = null; //Para el sistema de edicion
