@@ -70,6 +70,52 @@ import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// ===== Contraseña de envío para la fase de pruebas =====
+// La contraseña se define en la variable de entorno FORM_PASSWORD
+// (.env en local, "Variables de entorno" en Azure).
+// Si no está definida, los envíos quedan bloqueados para todos.
+const { FORM_PASSWORD } = process.env;
+if (!FORM_PASSWORD) console.warn('⚠️ Falta FORM_PASSWORD: nadie podrá enviar el formulario');
+
+// Compara dos textos sin filtrar información por el tiempo de respuesta
+function igualSeguro(a, b) {
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+// Acepta la contraseña de dos formas:
+//  - Cabecera "X-Clave-Formulario": la envía formulario.js desde el campo del formulario.
+//  - Ventana de login del navegador (HTTP Basic, el usuario da igual): para abrir
+//    /api/inscripciones directamente en el navegador y ver los datos guardados.
+function requiereClave(req, res, next) {
+  const claveCabecera = req.get('X-Clave-Formulario');
+  let clave = claveCabecera;
+  if (clave === undefined) {
+    const [tipo, valor] = (req.headers.authorization || '').split(' ');
+    if (tipo === 'Basic' && valor) {
+      const texto = Buffer.from(valor, 'base64').toString('utf8');
+      clave = texto.slice(texto.indexOf(':') + 1);
+    }
+  }
+  if (FORM_PASSWORD && clave !== undefined && igualSeguro(clave, FORM_PASSWORD)) return next();
+
+  // Si viene del formulario no se pide la ventana del navegador, solo se avisa
+  if (claveCabecera === undefined) res.set('WWW-Authenticate', 'Basic realm="Cafe Pendent", charset="UTF-8"');
+  res.status(401).json({ error: 'Contraseña incorrecta' });
+}
+
+// Qué se protege: ver y enviar inscripciones, y cualquier cambio en la API
+// (POST, PUT, DELETE). La página del formulario es pública.
+app.use((req, res, next) => {
+  const ruta = req.path.toLowerCase();
+  const protegida =
+    ruta.startsWith('/api/inscripciones') ||
+    (ruta.startsWith('/api/') && req.method !== 'GET');
+  return protegida ? requiereClave(req, res, next) : next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Si MongoDB aún no está conectado, la API responde 503 en vez de romperse

@@ -32,7 +32,11 @@ form.addEventListener('submit', async (ev) => {
   try {
     const res = await fetch(`${API_BASE}/inscripciones`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        // La contraseña va en una cabecera, no en los datos que se guardan
+        'X-Clave-Formulario': document.getElementById('clave').value,
+      },
       body: JSON.stringify(datosFormulario()),
     });
     const data = await res.json().catch(() => ({}));
