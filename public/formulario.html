@@ -76,8 +76,15 @@
             <label class="sr-only" for="f-tel">Teléfono</label>
             <input class="field" id="f-tel" name="telefono" type="tel" placeholder="Teléfono" autocomplete="tel" required>
 
+            <h2 class="form__label">Contraseña de envío</h2>
+            <label class="sr-only" for="f-clave">Contraseña de envío</label>
+            <!-- Sin atributo name: la contraseña no se guarda en la base de datos -->
+            <input class="field" id="f-clave" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
             <div class="form__actions">
-              <button class="btn" type="submit">Aceptar</button>
+              <button class="btn" type="submit" id="form-boton">Aceptar</button>
             </div>
           </form>
 

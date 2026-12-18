@@ -300,19 +300,20 @@ app.put('/api/pets/:id', async (req, res) => {
 
 //Normalizar los datos del formulario de inscripción antes de guardarlos.
 function normalizeInscripcionPayload(body) {
-  const { nombre, edad, genero, lugar, actividad, fecha, gmail, telefono } = body;
+  const { nombre, edad, intereses, lugar, actividad, disponibilidad, gmail, telefono } = body;
   if (!nombre || !gmail) throw new Error('Los campos "nombre" y "gmail" son obligatorios');
   const email = String(gmail).trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('El campo "gmail" no es un correo válido');
+  const texto = (v) => (v ? String(v).trim() : null);
   return {
     nombre: String(nombre).trim(),
     edad: parseIntegerField(edad, 'edad'),
-    genero: genero ? String(genero).trim() : null,
-    lugar: lugar ? String(lugar).trim() : null,
-    actividad: actividad ? String(actividad).trim() : null,
-    fecha: parseDateField(fecha, 'fecha'),
+    intereses: texto(intereses),
+    lugar: texto(lugar),
+    actividad: texto(actividad),
+    disponibilidad: parseDateField(disponibilidad, 'disponibilidad'),
     gmail: email,
-    telefono: telefono ? String(telefono).trim() : null,
+    telefono: texto(telefono),
   };
 }
 
