@@ -3,129 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Formulario de inscripción · Café Pendent</title>
-
+  <title>Cafè Pendent · Apúntate</title>
+  <meta name="description" content="Apúntate a una actividad de Cafè Pendent.">
+  <link rel="icon" type="image/svg+xml" href="img/isotipo-vino.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="page-formulario">
+<body>
 
-  <!-- CABECERA -->
-  <header class="cabecera">
-    <a class="logo" href="index.html" aria-label="Café Pendent, ir al inicio">
-      <svg class="logo__icono" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M14 19h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M30 21h2a3 3 0 0 1 0 6h-2" fill="none" stroke="currentColor" stroke-width="2"/>
-      </svg>
-      <span class="logo__texto">
-        <span class="logo__cafe">Café</span>
-        <span class="logo__pendent">Pendent.</span>
-      </span>
-    </a>
+  <main>
+    <section class="form-page" id="form-page">
 
-    <nav class="menu" aria-label="Navegación principal">
-      <ul>
-        <li><a class="nav__link" href="index.html">Inicio</a></li>
-        <li><a class="nav__link" href="mapa.html">Mapa</a></li>
-        <li><a class="nav__link is-active" href="formulario.html" aria-current="page">Formulario</a></li>
-      </ul>
-      <span class="menu__avatar" aria-hidden="true"></span>
-    </nav>
-  </header>
+      <!-- IMAGEN: foto decorativa permanente. Sin barra de navegación: solo el botón de volver -->
+      <div class="form-art media">
+        <a class="back-btn" href="index.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <div class="form-art__glass" aria-hidden="true"></div>
+      </div>
 
-  <!-- CONTENIDO -->
-  <main class="contenido">
-    <h1 class="titulo">Formulario<br>de inscripción</h1>
-
-    <div class="rejilla">
-
-      <!-- Columna izquierda: queda fija (sticky) al hacer scroll -->
-      <aside class="panel">
-        <p>
-          En este proyecto se ha realizado una serie de collages creados
-          manualmente con el objetivo de explorar un tema y una estética concreta.
-        </p>
-        <!-- Si quieres una imagen de fondo, añade aquí un <img> -->
-      </aside>
-
-      <!-- Columna derecha: el formulario baja con el scroll -->
-      <form class="formulario" id="form-inscripcion" action="/api/inscripciones" method="post">
-
-        <div class="campo">
-          <label class="sr-only" for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
-        </div>
-
-        <div class="fila">
-          <div class="campo">
-            <label class="sr-only" for="edad">Edad</label>
-            <input type="number" id="edad" name="edad" placeholder="Edad" min="0" required>
+      <div class="form-side">
+        <div class="form-wrap">
+          <div class="form-title">
+            <img src="img/isotipo-vino.svg" alt="">
+            <h1>Apúntate</h1>
           </div>
-          <div class="campo">
-            <label class="sr-only" for="genero">Género</label>
-            <input type="text" id="genero" name="genero" placeholder="Género">
-          </div>
-        </div>
 
-        <fieldset>
-          <legend>Lugar y actividad</legend>
-          <div class="fila">
-            <div class="campo">
-              <label class="sr-only" for="lugar">Lugar</label>
-              <input type="text" id="lugar" name="lugar" placeholder="Lugar">
+          <form class="form" id="inscripcion" novalidate>
+            <label class="sr-only" for="f-nombre">Nombre</label>
+            <input class="field" id="f-nombre" name="nombre" type="text" placeholder="Nombre" autocomplete="name" required>
+
+            <div class="form__row">
+              <div>
+                <label class="sr-only" for="f-edad">Edad</label>
+                <input class="field" id="f-edad" name="edad" type="number" min="1" max="120" inputmode="numeric" placeholder="Edad" required>
+              </div>
+              <div>
+                <label class="sr-only" for="f-intereses">Intereses</label>
+                <input class="field" id="f-intereses" name="intereses" type="text" placeholder="Intereses">
+              </div>
             </div>
-            <div class="campo">
-              <label class="sr-only" for="actividad">Actividad</label>
-              <input type="text" id="actividad" name="actividad" placeholder="Actividad">
+
+            <h2 class="form__label">Actividad</h2>
+            <div class="form__row">
+              <div>
+                <label class="sr-only" for="f-lugar">Lugar</label>
+                <input class="field" id="f-lugar" name="lugar" type="text" list="lista-lugares" placeholder="Lugar" required>
+                <datalist id="lista-lugares">
+                  <option value="CaixaForum"></option>
+                  <option value="Es Baluard"></option>
+                  <option value="Centre Flassaders"></option>
+                </datalist>
+              </div>
+              <div>
+                <label class="sr-only" for="f-actividad">Actividad</label>
+                <input class="field" id="f-actividad" name="actividad" type="text" list="lista-actividades" placeholder="Actividad" required>
+                <datalist id="lista-actividades">
+                  <option value="Dinosaurios de la Patagonia"></option>
+                  <option value="Arte para reflexionar"></option>
+                  <option value="Entre hilos y recuerdos"></option>
+                </datalist>
+              </div>
             </div>
-          </div>
-        </fieldset>
 
-        <fieldset>
-          <legend>Selecciona una fecha</legend>
-          <div class="campo">
-            <label class="sr-only" for="fecha">Fecha</label>
-            <input type="date" id="fecha" name="fecha">
-          </div>
-        </fieldset>
+            <h2 class="form__label">Disponibilidad</h2>
+            <label class="sr-only" for="f-fecha">Fecha de disponibilidad</label>
+            <input class="field" id="f-fecha" name="disponibilidad" type="date" required>
 
-        <fieldset>
-          <legend>Contacto</legend>
-          <div class="campo">
-            <label class="sr-only" for="gmail">Gmail</label>
-            <input type="email" id="gmail" name="gmail" placeholder="Gmail" required>
-          </div>
-          <div class="campo">
-            <label class="sr-only" for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono">
-          </div>
-        </fieldset>
+            <h2 class="form__label">Contacto</h2>
+            <label class="sr-only" for="f-gmail">Gmail</label>
+            <input class="field" id="f-gmail" name="gmail" type="email" placeholder="Gmail" autocomplete="email" required>
+            <label class="sr-only" for="f-tel">Teléfono</label>
+            <input class="field" id="f-tel" name="telefono" type="tel" placeholder="Teléfono" autocomplete="tel" required>
 
-        <fieldset>
-          <legend>Contraseña de envío</legend>
-          <div class="campo">
-            <label class="sr-only" for="clave">Contraseña</label>
-            <input type="password" id="clave" placeholder="Contraseña" autocomplete="current-password" required>
+            <div class="form__actions">
+              <button class="btn" type="submit">Aceptar</button>
+            </div>
+          </form>
+
+          <div class="form-done" id="form-done" role="status" tabindex="-1">
+            <h2>¡Ya estás apuntado/a!</h2>
+            <p>Tus datos ya aparecen en tu perfil. Cuando otras personas se apunten a la misma actividad podréis contactar entre vosotras.</p>
+            <a class="btn" href="perfil.html">Ver mi perfil</a>
+            <a class="btn btn--ghost" href="index.html">Volver al inicio</a>
           </div>
-        </fieldset>
-
-        <p id="form-mensaje" class="form-mensaje" role="status" aria-live="polite" hidden></p>
-
-        <div class="acciones">
-          <button type="submit" class="boton" id="form-boton">Aceptar</button>
         </div>
-      </form>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- PIE -->
-  <footer class="pie"></footer>
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="site-footer">
+    <div class="footer__top">
+      <p class="footer__tagline">Hay muchas formas de compartir, empieza con un café.</p>
+      <div class="footer__nav">
+        <div class="footer__group">
+          <h3>Navega</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="mapa.html">Mapa</a></li>
+            <li><a href="feed.html">Feed</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h3>Apuntarse</h3>
+          <ul>
+            <li><a href="index.html#actividades">Actividades</a></li>
+            <li><a href="formulario.html">Formulario</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__logo">
+        <img src="img/isotipo-crema.svg" alt="">
+        <img src="img/logo-crema.svg" alt="Cafè Pendent">
+      </div>
+      <div class="footer__legal">
+        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a></span>
+        <span>© 2026 Cafè Pendent</span>
+      </div>
+    </div>
+  </footer>
 
-  <script src="formulario.js"></script>
-
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/formulario.js"></script>
 </body>
 </html>

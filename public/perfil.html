@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafè Pendent · Mi perfil</title>
+  <meta name="description" content="Tu inscripción y los perfiles que has guardado.">
+  <link rel="icon" type="image/svg+xml" href="img/isotipo-vino.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ CABECERA (glass, siempre visible) ============ -->
+  <header class="site-header" data-surface="light">
+    <a class="logo" href="index.html" aria-label="Cafè Pendent, inicio">
+      <img class="logo__mark logo--cream" src="img/isotipo-crema.svg" alt="">
+      <img class="logo__mark logo--wine" src="img/isotipo-vino.svg" alt="">
+      <img class="logo__word logo--cream" src="img/logo-crema.svg" alt="">
+      <img class="logo__word logo--wine" src="img/logo-vino.svg" alt="">
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">Inicio</a></li>
+        <li><a class="nav__link" href="mapa.html">Mapa</a></li>
+        <li><a class="nav__link" href="feed.html">Feed</a></li>
+      </ul>
+      <a class="nav__avatar" href="perfil.html" aria-label="Mi perfil"></a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <header class="page__head reveal">
+        <!-- IMAGEN: foto de perfil -->
+        <div class="page__avatar media" aria-hidden="true"></div>
+        <div>
+          <h1 class="section-title">Mi perfil</h1>
+          <p>Aquí encontrarás tu inscripción y los perfiles que has guardado.</p>
+        </div>
+      </header>
+
+      <section class="page__block" aria-labelledby="t-insc">
+        <h2 id="t-insc">Mi inscripción</h2>
+        <div id="my-registration"></div>
+        <div class="empty-state" id="reg-empty" hidden>
+          <p>Todavía no te has apuntado a ninguna actividad.</p>
+          <a class="btn" href="formulario.html">Apuntarme</a>
+        </div>
+      </section>
+
+      <section class="page__block" aria-labelledby="t-guard">
+        <h2 id="t-guard">Perfiles guardados</h2>
+        <div class="profiles-grid" id="saved-grid"></div>
+        <div class="empty-state" id="saved-empty" hidden>
+          <p>Aún no has guardado ningún perfil. Marca la casilla de la esquina de un perfil para verlo aquí.</p>
+          <a class="btn" href="index.html#perfiles">Ver perfiles recomendados</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="site-footer">
+    <div class="footer__top">
+      <p class="footer__tagline">Hay muchas formas de compartir, empieza con un café.</p>
+      <div class="footer__nav">
+        <div class="footer__group">
+          <h3>Navega</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="mapa.html">Mapa</a></li>
+            <li><a href="feed.html">Feed</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+          </ul>
+        </div>
+        <div class="footer__group">
+          <h3>Apuntarse</h3>
+          <ul>
+            <li><a href="index.html#actividades">Actividades</a></li>
+            <li><a href="formulario.html">Formulario</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__logo">
+        <img src="img/isotipo-crema.svg" alt="">
+        <img src="img/logo-crema.svg" alt="Cafè Pendent">
+      </div>
+      <div class="footer__legal">
+        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a></span>
+        <span>© 2026 Cafè Pendent</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
