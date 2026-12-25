@@ -8,12 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="img/isotipo-vino.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="vendor/lenis.css">
+  <link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- ============ CABECERA (glass, siempre visible) ============ -->
+  <!-- ============ CABECERA ============ -->
   <header class="site-header" data-surface="light">
     <a class="logo" href="index.html" aria-label="Cafè Pendent, inicio">
       <img class="logo__mark logo--cream" src="img/isotipo-crema.svg" alt="">
@@ -34,8 +35,12 @@
   <main class="page">
     <div class="wrap">
       <header class="page__head reveal">
-        <!-- IMAGEN: foto de perfil -->
-        <div class="page__avatar media" aria-hidden="true"></div>
+        <div
+          class="page__avatar media"
+          style="background-image:url('img/perfiles/lucia.jpg')"
+          role="img"
+          aria-label="Foto de perfil">
+        </div>
         <div>
           <h1 class="section-title">Mi perfil</h1>
           <p>Aquí encontrarás tu inscripción y los perfiles que has guardado.</p>
@@ -91,7 +96,7 @@
         <img src="img/logo-crema.svg" alt="Cafè Pendent">
       </div>
       <div class="footer__legal">
-        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a></span>
+        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a> · <a href="creditos.html">Créditos de las fotos</a></span>
         <span>© 2026 Cafè Pendent</span>
       </div>
     </div>
@@ -100,5 +105,6 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/perfiles.js"></script>
 </body>
 </html>

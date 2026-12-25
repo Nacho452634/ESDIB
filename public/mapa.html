@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cafè Pendent · Mapa</title>
-  <meta name="description" content="Encuentra cafeterías, residencias y espacios con actividades cerca de ti.">
+  <meta name="description" content="Cafeterías, residencias, cultura, cine, compras, deportes y naturaleza por toda Mallorca.">
   <link rel="icon" type="image/svg+xml" href="img/isotipo-vino.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="vendor/lenis.css">
+  <link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- ============ CABECERA (glass, siempre visible) ============ -->
+  <!-- ============ CABECERA ============ -->
   <header class="site-header" data-surface="light">
     <a class="logo" href="index.html" aria-label="Cafè Pendent, inicio">
       <img class="logo__mark logo--cream" src="img/isotipo-crema.svg" alt="">
@@ -25,7 +26,7 @@
     <nav class="nav" aria-label="Navegación principal">
       <ul class="nav__list">
         <li><a class="nav__link" href="index.html">Inicio</a></li>
-        <li><a class="nav__link is-active" aria-current="page" href="mapa.html">Mapa</a></li>
+        <li><a class="nav__link is-active" href="mapa.html" aria-current="page">Mapa</a></li>
         <li><a class="nav__link" href="feed.html">Feed</a></li>
       </ul>
       <a class="nav__avatar" href="perfil.html" aria-label="Mi perfil"></a>
@@ -33,23 +34,21 @@
   </header>
 
   <main>
-    <!-- Mapa a pantalla completa con el listado a la izquierda -->
-    <section class="mapa" aria-label="Mapa de cafeterías cercanas">
+    <section class="mapa" aria-label="Mapa de lugares y actividades en Mallorca">
       <div class="mapa__canvas" id="map" data-lenis-prevent role="application" aria-label="Mapa interactivo"></div>
 
       <div class="mapa__side">
-        <form class="search" role="search" onsubmit="return false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        <form class="search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="M15.5 15.5L21 21"/>
+          </svg>
           <label class="sr-only" for="buscar">Buscar lugares</label>
           <input id="buscar" type="search" placeholder="Buscar…" autocomplete="off">
         </form>
 
         <div class="panel">
-          <div class="chips" role="group" aria-label="Filtrar lugares">
-            <button class="chip is-active" type="button" data-filter="cafeteria" aria-pressed="true">Cafeterías</button>
-            <button class="chip" type="button" data-filter="residencia" aria-pressed="false">Residencias</button>
-            <button class="chip" type="button" data-filter="actividad" aria-pressed="false">Actividades</button>
-          </div>
+          <div class="chips" id="chips" role="group" aria-label="Filtrar lugares"></div>
           <div class="places" id="places" data-lenis-prevent aria-live="polite"></div>
         </div>
       </div>
@@ -85,7 +84,7 @@
         <img src="img/logo-crema.svg" alt="Cafè Pendent">
       </div>
       <div class="footer__legal">
-        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a></span>
+        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a> · <a href="creditos.html">Créditos de las fotos</a></span>
         <span>© 2026 Cafè Pendent</span>
       </div>
     </div>

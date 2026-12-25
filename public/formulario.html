@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="img/isotipo-vino.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="vendor/lenis.css">
+  <link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -16,9 +17,10 @@
   <main>
     <section class="form-page" id="form-page">
 
-      <!-- IMAGEN: foto decorativa permanente. Sin barra de navegación: solo el botón de volver -->
-      <div class="form-art media">
-        <a class="back-btn" href="index.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <div class="form-art media" style="background-image:url('img/form-art.jpg')">
+        <a class="back-btn" href="index.html" aria-label="Volver al inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
         <div class="form-art__glass" aria-hidden="true"></div>
       </div>
 
@@ -29,7 +31,7 @@
             <h1>Apúntate</h1>
           </div>
 
-          <form class="form" id="inscripcion" novalidate>
+          <form class="form" id="inscripcion" action="/api/inscripciones" method="post" novalidate>
             <label class="sr-only" for="f-nombre">Nombre</label>
             <input class="field" id="f-nombre" name="nombre" type="text" placeholder="Nombre" autocomplete="name" required>
 
@@ -49,20 +51,12 @@
               <div>
                 <label class="sr-only" for="f-lugar">Lugar</label>
                 <input class="field" id="f-lugar" name="lugar" type="text" list="lista-lugares" placeholder="Lugar" required>
-                <datalist id="lista-lugares">
-                  <option value="CaixaForum"></option>
-                  <option value="Es Baluard"></option>
-                  <option value="Centre Flassaders"></option>
-                </datalist>
+                <datalist id="lista-lugares"></datalist>
               </div>
               <div>
                 <label class="sr-only" for="f-actividad">Actividad</label>
                 <input class="field" id="f-actividad" name="actividad" type="text" list="lista-actividades" placeholder="Actividad" required>
-                <datalist id="lista-actividades">
-                  <option value="Dinosaurios de la Patagonia"></option>
-                  <option value="Arte para reflexionar"></option>
-                  <option value="Entre hilos y recuerdos"></option>
-                </datalist>
+                <datalist id="lista-actividades"></datalist>
               </div>
             </div>
 
@@ -75,11 +69,6 @@
             <input class="field" id="f-gmail" name="gmail" type="email" placeholder="Gmail" autocomplete="email" required>
             <label class="sr-only" for="f-tel">Teléfono</label>
             <input class="field" id="f-tel" name="telefono" type="tel" placeholder="Teléfono" autocomplete="tel" required>
-
-            <h2 class="form__label">Contraseña de envío</h2>
-            <label class="sr-only" for="f-clave">Contraseña de envío</label>
-            <!-- Sin atributo name: la contraseña no se guarda en la base de datos -->
-            <input class="field" id="f-clave" type="password" placeholder="Contraseña" autocomplete="current-password" required>
 
             <p class="form-error" id="form-error" role="alert" hidden></p>
 
@@ -96,6 +85,7 @@
           </div>
         </div>
       </div>
+
     </section>
   </main>
 
@@ -128,7 +118,7 @@
         <img src="img/logo-crema.svg" alt="Cafè Pendent">
       </div>
       <div class="footer__legal">
-        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a></span>
+        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a> · <a href="creditos.html">Créditos de las fotos</a></span>
         <span>© 2026 Cafè Pendent</span>
       </div>
     </div>

@@ -1,57 +1,106 @@
 /* =========================================================
    CAFÈ PENDENT · Mapa
-   Marcadores, filtro (Cafeterías / Residencias / Actividades)
-   y barra de búsqueda funcional. Los datos están en js/data.js
+   Marcadores de toda Mallorca, apartados (cultura, deportes,
+   compras, cine…) y buscador. Pinta los datos de js/data.js
+   y los actualiza con /api/places.
    ========================================================= */
 (() => {
   'use strict';
-  const { $, $$, esc } = window.CP;
-  const places = (window.CP_DATA && window.CP_DATA.places) || [];
+
+  const { $, $$, esc, fondo, sincronizar } = window.CP;
+  let { places } = window.CP_DATA;
   const mapEl = $('#map');
   const listEl = $('#places');
   const searchEl = $('#buscar');
   if (!mapEl || !listEl) return;
 
-  let filter = 'cafeteria';
+  /* ---------- Apartados del mapa ---------- */
+  const SECTIONS = [
+    { id: 'cafeteria', label: 'Cafeterías', color: '#8a4b2a' },
+    { id: 'residencia', label: 'Residencias', color: '#7a5aa6' },
+    { id: 'cultura', label: 'Cultura', color: '#b3263a' },
+    { id: 'espectaculo', label: 'Teatro y música', color: '#c2417c' },
+    { id: 'cine', label: 'Cine', color: '#33415c' },
+    { id: 'compras', label: 'Compras', color: '#c77700' },
+    { id: 'deporte', label: 'Deportes', color: '#1f6fb2' },
+    { id: 'naturaleza', label: 'Naturaleza', color: '#3c7d3f' },
+  ];
+  // Un lugar puede estar en varios apartados (p. ej. compras y cine)
+  const sectionsOf = (p) => {
+    if (Array.isArray(p.secciones) && p.secciones.length) return p.secciones;
+    return [p.tipo === 'actividad' ? 'cultura' : p.tipo];
+  };
+  const colorOf = (p) => (SECTIONS.find((s) => s.id === sectionsOf(p)[0]) || { color: '#e4572e' }).color;
+
+  let filter = 'todo';
   let query = '';
   let selected = null;
-  const markers = {};
+  let markers = {};
 
   /* ---------- Mapa ---------- */
-  const hasMap = !!window.L;
+  const hasMap = Boolean(window.L);
   let map = null;
   if (hasMap) {
-    map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: true }).setView([39.5696, 2.6502], 14);
+    map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: true }).setView([39.62, 2.95], 10);
     L.control.zoom({ position: 'topright' }).addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
     }).addTo(map);
+    // Con la isla entera a la vista los marcadores se hacen más pequeños
+    const markZoom = () => mapEl.classList.toggle('is-far', map.getZoom() < 13);
+    map.on('zoomend', markZoom);
+    markZoom();
+  }
 
+  // Ancho que tapa el panel lateral en escritorio
+  const panelWidth = () => (window.innerWidth > 900 ? Math.min(window.innerWidth * 0.37, 560) + 70 : 0);
+
+  function rebuildMarkers() {
+    if (!hasMap) return;
+    Object.values(markers).forEach((m) => map.removeLayer(m));
+    markers = {};
     places.forEach((p) => {
-      const icon = L.divIcon({ className: 'pin', html: '<span></span>', iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
+      const icon = L.divIcon({
+        className: 'pin',
+        html: `<span style="--pin:${colorOf(p)}"></span>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -30],
+      });
+      const tag = p.categoria ? `<br><small>${esc(p.categoria)}</small>` : '';
       const web = p.web ? `<br><a href="${esc(p.web)}" target="_blank" rel="noopener">Ver web</a>` : '';
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.lat},${p.lng}`)}`;
+      const sep = web ? ' · ' : '<br>';
+      const join = p.plan
+        ? `<br><a class="popup__join" href="formulario.html?lugar=${encodeURIComponent(p.nombre)}&amp;actividad=${encodeURIComponent(p.plan)}">Apuntarme: ${esc(p.plan)}</a>`
+        : '';
       markers[p.id] = L.marker([p.lat, p.lng], { icon, title: p.nombre, alt: p.nombre })
-        .bindPopup(`<strong>${esc(p.nombre)}</strong><br>${esc(p.direccion)}${web}`)
+        .bindPopup(`<strong>${esc(p.nombre)}</strong>${tag}<br>${esc(p.direccion)}${web}${sep}<a href="${esc(mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>${join}`, {
+          autoPanPaddingTopLeft: [panelWidth() + 20, 90],
+        })
         .on('click', () => select(p.id, false));
     });
   }
 
   /* ---------- Listado ---------- */
-  // Compara sin tildes ni mayúsculas ("cafeteria" encuentra "Cafetería")
-  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.7l-5.7 3.3 1.4-6.3L2.9 9.4l6.4-.7z"/></svg>';
   const stars = (n) => {
     const v = Math.round(Number(n) || 0);
+    if (!v) return '';
     let out = '';
-    for (let i = 1; i <= 5; i++) out += star.replace('<svg ', `<svg class="${i <= v ? 'is-on' : ''}" `);
+    for (let i = 1; i <= 5; i += 1) {
+      out += star.replace('<svg ', `<svg class="${i <= v ? 'is-on' : ''}" `);
+    }
     return `<div class="stars" role="img" aria-label="Valoración: ${v} de 5">${out}</div>`;
   };
 
   function visible() {
     const q = norm(query.trim());
-    return places.filter((p) => p.tipo === filter && (!q || norm(p.nombre + ' ' + p.direccion).includes(q)));
+    return places.filter((p) => (filter === 'todo' || sectionsOf(p).includes(filter))
+      && (!q || norm(`${p.nombre} ${p.direccion} ${p.categoria || ''} ${p.plan || ''}`).includes(q)));
   }
 
   function render() {
@@ -60,11 +109,13 @@
       listEl.innerHTML = '<p class="places__empty">No hemos encontrado ningún lugar con esa búsqueda.</p>';
     } else {
       listEl.innerHTML = list.map((p) => {
-        const bg = p.foto ? ` style="background-image:url('${esc(p.foto)}')"` : '';
+        const tag = p.categoria ? `<span class="place__tag">${esc(p.categoria)}</span>` : '';
         return `<article class="place${p.id === selected ? ' is-selected' : ''}" data-id="${esc(p.id)}">
-          <div class="place__img media"${bg} aria-hidden="true"></div>
+          <div class="place__img media"${fondo(p.foto)} aria-hidden="true"></div>
           <div class="place__info">
+            ${tag}
             <h3 class="place__name">${esc(p.nombre)}</h3>
+            ${p.plan ? `<p class="place__plan">${esc(p.plan)}</p>` : ''}
             <p class="place__addr">${esc(p.direccion)}</p>
             ${stars(p.valoracion)}
             <button class="place__btn" type="button" data-id="${esc(p.id)}">Ver detalles</button>
@@ -73,17 +124,16 @@
       }).join('');
     }
     if (!hasMap) return;
-    // En el mapa solo se ven los marcadores del filtro y la búsqueda actuales
     const ids = new Set(list.map((p) => p.id));
     Object.keys(markers).forEach((id) => {
-      if (ids.has(id)) markers[id].addTo(map); else map.removeLayer(markers[id]);
+      if (ids.has(id)) markers[id].addTo(map);
+      else map.removeLayer(markers[id]);
     });
     if (list.length) {
-      const wide = window.innerWidth > 900;
       map.fitBounds(L.latLngBounds(list.map((p) => [p.lat, p.lng])), {
-        paddingTopLeft: [wide ? Math.min(window.innerWidth * 0.37, 560) + 70 : 40, 110],
+        paddingTopLeft: [panelWidth() || 40, 110],
         paddingBottomRight: [50, 50],
-        maxZoom: 16
+        maxZoom: 16,
       });
     }
   }
@@ -92,10 +142,16 @@
     selected = id;
     $$('.place', listEl).forEach((el) => el.classList.toggle('is-selected', el.dataset.id === id));
     if (!hasMap) return;
-    Object.entries(markers).forEach(([k, m]) => { const el = m.getElement(); if (el) el.classList.toggle('is-active', k === id); });
+    Object.entries(markers).forEach(([k, m]) => {
+      const el = m.getElement();
+      if (el) el.classList.toggle('is-active', k === id);
+    });
     const p = places.find((x) => x.id === id);
     if (p && fly) {
-      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 16), { duration: 0.8 });
+      // Centra el lugar en la parte del mapa que no tapa el panel
+      const zoom = Math.max(map.getZoom(), 16);
+      const center = map.unproject(map.project([p.lat, p.lng], zoom).subtract([panelWidth() / 2, 0]), zoom);
+      map.flyTo(center, zoom, { duration: 0.8 });
       map.once('moveend', () => markers[id] && markers[id].openPopup());
     } else if (markers[id]) {
       markers[id].openPopup();
@@ -105,20 +161,38 @@
   }
 
   /* ---------- Eventos ---------- */
-  $$('.chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      filter = chip.dataset.filter;
-      selected = null;
-      $$('.chip').forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-pressed', String(on));
-      });
-      render();
+  const chipsEl = $('#chips');
+  function renderChips() {
+    const used = SECTIONS.filter((s) => places.some((p) => sectionsOf(p).includes(s.id)));
+    chipsEl.innerHTML = [{ id: 'todo', label: 'Todo' }, ...used].map((s) => {
+      const on = s.id === filter;
+      const dot = s.color ? `<i class="chip__dot" style="background:${s.color}"></i>` : '';
+      return `<button class="chip${on ? ' is-active' : ''}" type="button" data-filter="${s.id}" aria-pressed="${on}">${dot}${s.label}</button>`;
+    }).join('');
+  }
+
+  chipsEl.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    filter = chip.dataset.filter;
+    selected = null;
+    $$('.chip', chipsEl).forEach((c) => {
+      const on = c === chip;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', String(on));
     });
+    listEl.scrollTop = 0;
+    render();
   });
 
-  searchEl.addEventListener('input', () => { query = searchEl.value; selected = null; render(); });
+  if (searchEl) {
+    searchEl.form.addEventListener('submit', (e) => e.preventDefault());
+    searchEl.addEventListener('input', () => {
+      query = searchEl.value;
+      selected = null;
+      render();
+    });
+  }
 
   listEl.addEventListener('click', (e) => {
     const btn = e.target.closest('.place__btn');
@@ -126,9 +200,19 @@
     const id = btn ? btn.dataset.id : card && card.dataset.id;
     if (!id) return;
     select(id, true);
-    // En móvil el mapa queda más arriba: se sube hasta él para ver el marcador
-    if (window.innerWidth <= 900) mapEl.scrollIntoView({ behavior: window.CP.reduce ? 'auto' : 'smooth', block: 'center' });
+    if (window.innerWidth <= 900) {
+      mapEl.scrollIntoView({ behavior: window.CP.reduce ? 'auto' : 'smooth', block: 'center' });
+    }
   });
 
+  renderChips();
+  rebuildMarkers();
   render();
+
+  sincronizar('/api/places', places, (remotos) => {
+    places = remotos;
+    renderChips();
+    rebuildMarkers();
+    render();
+  });
 })();

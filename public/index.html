@@ -1,19 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cafè Pendent · Inicio</title>
-  <meta name="description" content="Cafè Pendent conecta generaciones y combate la soledad no deseada a través de pequeños encuentros en cafeterías y actividades.">
+  <meta name="description"
+    content="Cafè Pendent conecta generaciones y combate la soledad no deseada a través de pequeños encuentros en cafeterías y actividades.">
   <link rel="icon" type="image/svg+xml" href="img/isotipo-vino.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">  <link rel="stylesheet" href="vendor/lenis.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
-  <!-- ============ CABECERA (glass, siempre visible) ============ -->
+  <!-- ============ CABECERA ============ -->
   <header class="site-header" data-surface="hero">
     <a class="logo" href="index.html" aria-label="Cafè Pendent, inicio">
       <img class="logo__mark logo--cream" src="img/isotipo-crema.svg" alt="">
@@ -35,134 +41,130 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" data-hero>
-      <!-- IMAGEN: foto principal (manos con una cámara y una taza de café).
-           Para ponerla: style="background-image:url('img/hero.jpg')" -->
-      <div class="hero__media media" role="img" aria-label="Manos de dos generaciones compartiendo un café"></div>
+      <div class="hero__media media" style="background-image:url('img/hero.jpg')" role="img"
+        aria-label="Manos de dos generaciones compartiendo una taza de café y una cámara analógica">
+      </div>
       <h1 class="hero__title">Comparte<br>momentos.</h1>
     </section>
 
-    <!-- ============ SOBRE NOSOTROS (solo informativa) ============ -->
+    <!-- ============ SOBRE NOSOTROS ============ -->
     <section class="about" id="sobre-nosotros">
       <div class="about__stage">
         <div class="about__text reveal">
           <h2 class="about__title section-title">Sobre nosotros</h2>
-          <p>Cafè Pendent nace con la ilusión de conectar generaciones y combatir la soledad no deseada de las personas mayores. Queremos crear una comunidad donde compartir tiempo, experiencias y conversaciones a través de pequeños encuentros en cafeterías y actividades. Porque creemos que un café puede ser el comienzo de una bonita amistad.</p>
+          <p>Cafè Pendent nace con la ilusión de conectar generaciones y combatir la soledad no deseada de las personas
+            mayores. Queremos crear una comunidad donde compartir tiempo, experiencias y conversaciones a través de
+            pequeños encuentros en cafeterías y actividades. Porque creemos que un café puede ser el comienzo de una
+            bonita amistad.</p>
         </div>
-        <!-- IMÁGENES: 4 marcos decorativos (no son enlaces) -->
-        <div class="frame frame--a media reveal" aria-hidden="true"></div>
-        <div class="frame frame--b media reveal" style="--d:.1s" aria-hidden="true"></div>
-        <div class="frame frame--c media reveal" style="--d:.15s" aria-hidden="true"></div>
-        <div class="frame frame--d media reveal" style="--d:.2s" aria-hidden="true"></div>
+        <div class="frame frame--a media reveal" style="background-image:url('img/about-a.jpg')" aria-hidden="true">
+        </div>
+        <div class="frame frame--b media reveal" style="--d:.1s; background-image:url('img/about-b.jpg')"
+          aria-hidden="true"></div>
+        <div class="frame frame--c media reveal" style="--d:.15s; background-image:url('img/about-c.jpg')"
+          aria-hidden="true"></div>
+        <div class="frame frame--d media reveal" style="--d:.2s; background-image:url('img/about-d.jpg')"
+          aria-hidden="true"></div>
       </div>
     </section>
 
     <!-- ============ ACTIVIDADES SEMANALES ============ -->
-    <!-- La imagen lleva a la web del centro; el círculo con flecha lleva al formulario -->
     <section class="activities" id="actividades">
       <div class="wrap">
         <header class="activities__head reveal">
           <h2 class="section-title">Actividades semanales</h2>
-          <p class="section-text">Descubre nuevas propuestas para compartir, aprender y disfrutar en compañía. Cada dos semanas seleccionamos tres actividades diferentes, desde exposiciones y talleres hasta encuentros culturales.</p>
+          <p class="section-text">Descubre nuevas propuestas para compartir, aprender y disfrutar en compañía:
+            exposiciones, talleres, teatro, deporte, compras, cine y naturaleza por toda Mallorca.</p>
         </header>
 
-        <div class="activities__grid">
-
-          <article class="activity reveal">
-            <!-- IMAGEN: actividad 1 · enlace: web del centro -->
-            <a class="activity__media media zoom" href="https://caixaforum.org/es/palma" target="_blank" rel="noopener" aria-label="Ir a la web de CaixaForum (se abre en otra pestaña)"></a>
-            <h3 class="activity__place">CaixaForum</h3>
-            <h4 class="activity__name">Dinosaurios de la Patagonia</h4>
-            <p class="activity__text">Visitaremos la exposición <em>Dinosaurios de la Patagonia</em> para descubrir fósiles y esqueletos de estos animales prehistóricos. Una experiencia para aprender, compartir curiosidades y despertar la curiosidad entre generaciones.</p>
-            <a class="round-btn" href="formulario.html?lugar=CaixaForum&amp;actividad=Dinosaurios%20de%20la%20Patagonia" aria-label="Apuntarme a Dinosaurios de la Patagonia en CaixaForum">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </article>
-
-          <article class="activity reveal" style="--d:.12s">
-            <!-- IMAGEN: actividad 2 -->
-            <a class="activity__media media zoom" href="https://www.esbaluard.org" target="_blank" rel="noopener" aria-label="Ir a la web de Es Baluard (se abre en otra pestaña)"></a>
-            <h3 class="activity__place">Es Baluard</h3>
-            <h4 class="activity__name">Arte para reflexionar</h4>
-            <p class="activity__text">Visitaremos la exposición de Luis Camnitzer para descubrir cómo el arte y el lenguaje pueden transmitir ideas y conocimientos. Compartiremos opiniones y reflexiones, aprendiendo a mirar el mundo desde diferentes perspectivas.</p>
-            <a class="round-btn" href="formulario.html?lugar=Es%20Baluard&amp;actividad=Arte%20para%20reflexionar" aria-label="Apuntarme a Arte para reflexionar en Es Baluard">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </article>
-
-          <article class="activity reveal" style="--d:.24s">
-            <!-- IMAGEN: actividad 3 -->
-            <a class="activity__media media zoom" href="https://www.palma.cat" target="_blank" rel="noopener" aria-label="Ir a la web del Centre Flassaders (se abre en otra pestaña)"></a>
-            <h3 class="activity__place">Centre Flassaders</h3>
-            <h4 class="activity__name">Entre hilos y recuerdos</h4>
-            <p class="activity__text">Un taller gratuito de croché abierto a todas las edades. Aprenderemos los puntos básicos del ganchillo, compartiremos trucos y crearemos pequeñas piezas mientras disfrutamos de una mañana de conversación y compañía.</p>
-            <a class="round-btn" href="formulario.html?lugar=Centre%20Flassaders&amp;actividad=Entre%20hilos%20y%20recuerdos" aria-label="Apuntarme a Entre hilos y recuerdos en el Centre Flassaders">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </article>
-
-        </div>
+        <!-- Las tarjetas salen de data/seed.js (npm run datos) -->
+        <div class="activities__grid" id="activities-grid"></div>
       </div>
     </section>
 
     <!-- ============ CAFETERÍAS COLABORADORAS ============ -->
-    <!-- Carrusel automático (derecha a izquierda). Se detiene al poner el ratón encima.
-         Cada cafetería lleva a su web: cambia los href por los reales. -->
     <section class="cafes" id="cafeterias">
       <div class="wrap">
         <div class="section-head reveal">
           <div class="section-head__text">
             <h2 class="section-title">Cafeterías colaboradoras</h2>
-            <p class="section-text">Descubre los espacios acogedores de Palma que se suman a nuestra iniciativa para fomentar los encuentros entre generaciones y convertir un simple café en una oportunidad para conectar con otras personas.</p>
+            <p class="section-text">Descubre los espacios acogedores de Palma que se suman a nuestra iniciativa para
+              fomentar los encuentros entre generaciones y convertir un simple café en una oportunidad para conectar con
+              otras personas.</p>
           </div>
           <div class="arrow-btns">
-            <button class="arrow-btn" type="button" data-carousel="cafes-track" data-dir="-1" aria-label="Cafetería anterior">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <button class="arrow-btn" type="button" data-carousel="cafes-track" data-dir="-1"
+              aria-label="Cafetería anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
             </button>
-            <button class="arrow-btn" type="button" data-carousel="cafes-track" data-dir="1" aria-label="Cafetería siguiente">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            <button class="arrow-btn" type="button" data-carousel="cafes-track" data-dir="1"
+              aria-label="Cafetería siguiente">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
         </div>
       </div>
 
       <div class="carousel carousel--bleed" id="cafes-track" data-loop data-autoplay="3800">
-        <!-- IMAGEN en cada .cafe__media -->
-        <a class="cafe carousel__item zoom" href="https://www.google.com/maps/search/Arabay+Palma" target="_blank" rel="noopener">
-          <span class="cafe__media media"></span><span class="cafe__name">Arabay</span>
+        <a class="cafe carousel__item zoom"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Arabay+Coffee+Carrer+del+Sindicat+5+Palma"
+          target="_blank" rel="noopener">
+          <span class="cafe__media media" style="background-image:url('img/lugares/cafe-arabay.jpg')"></span>
+          <span class="cafe__name">Arabay Coffee</span>
         </a>
-        <a class="cafe carousel__item zoom" href="https://www.google.com/maps/search/MDQ+Palma" target="_blank" rel="noopener">
-          <span class="cafe__media media"></span><span class="cafe__name">MDQ</span>
+        <a class="cafe carousel__item zoom"
+          href="https://www.google.com/maps/search/?api=1&amp;query=MDQ+Avinguda+Jaume+III+9+Palma" target="_blank"
+          rel="noopener">
+          <span class="cafe__media media" style="background-image:url('img/lugares/cafe-mdq.jpg')"></span>
+          <span class="cafe__name">MDQ Palma</span>
         </a>
-        <a class="cafe carousel__item zoom" href="https://www.google.com/maps/search/Es+Pes+de+sa+Palla+Palma" target="_blank" rel="noopener">
-          <span class="cafe__media media"></span><span class="cafe__name">Es Pes de sa Palla</span>
+        <a class="cafe carousel__item zoom"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Es+Pes+de+sa+Palla+Palma" target="_blank"
+          rel="noopener">
+          <span class="cafe__media media" style="background-image:url('img/lugares/cafe-pes.jpg')"></span>
+          <span class="cafe__name">Es Pes de sa Palla</span>
         </a>
-        <a class="cafe carousel__item zoom" href="https://www.google.com/maps/search/cafeteria+Palma" target="_blank" rel="noopener">
-          <span class="cafe__media media"></span><span class="cafe__name">Cafetería 4</span>
+        <a class="cafe carousel__item zoom" href="https://mistralcoffee.com" target="_blank" rel="noopener">
+          <span class="cafe__media media" style="background-image:url('img/sitios/cafe-mistral.jpg')"></span>
+          <span class="cafe__name">Mistral Coffee House</span>
         </a>
-        <a class="cafe carousel__item zoom" href="https://www.google.com/maps/search/cafeteria+Palma" target="_blank" rel="noopener">
-          <span class="cafe__media media"></span><span class="cafe__name">Cafetería 5</span>
+        <a class="cafe carousel__item zoom" href="https://lamolienda.es" target="_blank" rel="noopener">
+          <span class="cafe__media media" style="background-image:url('img/sitios/cafe-molienda.jpg')"></span>
+          <span class="cafe__name">La Molienda</span>
         </a>
-        <a class="cafe carousel__item zoom" href="https://www.google.com/maps/search/cafeteria+Palma" target="_blank" rel="noopener">
-          <span class="cafe__media media"></span><span class="cafe__name">Cafetería 6</span>
+        <a class="cafe carousel__item zoom" href="https://rosevelvet.es" target="_blank" rel="noopener">
+          <span class="cafe__media media" style="background-image:url('img/sitios/cafe-rosevelvet.jpg')"></span>
+          <span class="cafe__name">Rosevelvet Bakery</span>
         </a>
       </div>
     </section>
 
     <!-- ============ PERFILES RECOMENDADOS ============ -->
-    <!-- Las tarjetas se generan desde js/data.js -->
     <section class="profiles" id="perfiles">
       <div class="wrap">
         <div class="section-head reveal">
           <div class="section-head__text">
             <h2 class="section-title">Perfiles recomendados</h2>
-            <p class="section-text">¡Hay muchas personas con ganas de compartir su tiempo contigo! Conoce algunos de los perfiles de nuestra comunidad, descubre sus intereses y encuentra personas con las que puedas conversar y compartir momentos.</p>
+            <p class="section-text">¡Hay muchas personas con ganas de compartir su tiempo contigo! Conoce algunos de los
+              perfiles de nuestra comunidad, descubre sus intereses y encuentra personas con las que puedas conversar y
+              compartir momentos.</p>
           </div>
           <div class="arrow-btns">
-            <button class="arrow-btn" type="button" data-carousel="profiles-track" data-dir="-1" aria-label="Perfiles anteriores">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <button class="arrow-btn" type="button" data-carousel="profiles-track" data-dir="-1"
+              aria-label="Perfiles anteriores">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
             </button>
-            <button class="arrow-btn" type="button" data-carousel="profiles-track" data-dir="1" aria-label="Más perfiles">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            <button class="arrow-btn" type="button" data-carousel="profiles-track" data-dir="1"
+              aria-label="Más perfiles">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
         </div>
@@ -176,14 +178,17 @@
         <div class="sabias__grid">
           <div class="sabias__text reveal">
             <h2 class="section-title">¿Sabías que…?</h2>
-            <p>En España, la soledad es una realidad que afecta tanto a las personas mayores como a los jóvenes. Mientras que muchos mayores se enfrentan a la falta de compañía y a la pérdida de vínculos sociales, cada vez más jóvenes experimentan aislamiento y dificultades para crear relaciones significativas. Aunque sus experiencias son diferentes, ambos colectivos comparten una misma necesidad: sentirse escuchados, acompañados y parte de una comunidad.</p>
+            <p>En España, la soledad es una realidad que afecta tanto a las personas mayores como a los jóvenes.
+              Mientras que muchos mayores se enfrentan a la falta de compañía y a la pérdida de vínculos sociales, cada
+              vez más jóvenes experimentan aislamiento y dificultades para crear relaciones significativas. Aunque sus
+              experiencias son diferentes, ambos colectivos comparten una misma necesidad: sentirse escuchados,
+              acompañados y parte de una comunidad.</p>
           </div>
+          <div class="sabias__foto media reveal" style="--d:.1s; background-image:url('img/bigshot.jpg')" role="img"
+            aria-label="Dos generaciones compartiendo una partida de ajedrez y dos cafés al sol"></div>
         </div>
       </div>
     </section>
-
-    <!-- IMAGEN: foto grande a todo el ancho (justo antes del pie de página) -->
-    <div class="bigshot media" role="img" aria-label="Persona mayor caminando con andador en casa"></div>
 
   </main>
 
@@ -216,7 +221,8 @@
         <img src="img/logo-crema.svg" alt="Cafè Pendent">
       </div>
       <div class="footer__legal">
-        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a></span>
+        <span><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="#">Cookies</a> · <a
+            href="creditos.html">Créditos de las fotos</a></span>
         <span>© 2026 Cafè Pendent</span>
       </div>
     </div>
@@ -225,5 +231,8 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/actividades.js"></script>
+  <script src="js/perfiles.js"></script>
 </body>
+
 </html>

@@ -1,88 +1,101 @@
 /* =========================================================
-   CAFÈ PENDENT · Datos de ejemplo
-   Aquí se cambian los perfiles y los lugares del mapa.
-   - foto: ruta de la imagen (ej. 'img/perfiles/antonio.jpg').
-           Si se deja vacío ('') se ve un cuadro gris.
-   - Las coordenadas (lat / lng) de los lugares son aproximadas:
-     ajústalas con las reales (clic derecho en Google Maps > copiar coordenadas).
+   CAFÈ PENDENT · Datos de respaldo en el navegador
+   ARCHIVO GENERADO: no lo edites a mano.
+   Cambia data/seed.js y ejecuta `npm run datos`.
    ========================================================= */
 window.CP_DATA = {
-
-  /* ---------- Perfiles recomendados ---------- */
-  profiles: [
-    {
-      id: 'antonio',
-      nombre: 'Antonio Pérez',
-      bio: 'Gran jugador de ajedrez y dominó. Siempre de buen humor.',
-      foto: '',
-      edad: 78,
-      intereses: 'Ajedrez, dominó, charlar',
-      lugar: 'CaixaForum',
-      actividad: 'Dinosaurios de la Patagonia',
-      disponibilidad: '12/01/2027',
-      gmail: 'antonio@ejemplo.com',
-      telefono: '600 000 001'
-    },
-    {
-      id: 'carmen',
-      nombre: 'Carmen López',
-      bio: 'Jubilada, le encanta pasear por el retiro y leer libros.',
-      foto: '',
-      edad: 72,
-      intereses: 'Pasear, leer, cafés',
-      lugar: 'Es Baluard',
-      actividad: 'Arte para reflexionar',
-      disponibilidad: '14/01/2027',
-      gmail: 'carmen@ejemplo.com',
-      telefono: '600 000 002'
-    },
-    {
-      id: 'javier',
-      nombre: 'Javier Castro',
-      bio: 'Estudiante de Arquitectura, busca compañía para ir a exposiciones.',
-      foto: '',
-      edad: 21,
-      intereses: 'Arte, arquitectura, fotografía',
-      lugar: 'CaixaForum',
-      actividad: 'Dinosaurios de la Patagonia',
-      disponibilidad: '12/01/2027',
-      gmail: 'javier@ejemplo.com',
-      telefono: '600 000 003'
-    },
-    {
-      id: 'lucia',
-      nombre: 'Lucía Martín',
-      bio: 'Le gusta cocinar y descubrir nuevas cafeterías por su barrio.',
-      foto: '',
-      edad: 24,
-      intereses: 'Cocinar, cafeterías, croché',
-      lugar: 'Centre Flassaders',
-      actividad: 'Entre hilos y recuerdos',
-      disponibilidad: '19/01/2027',
-      gmail: 'lucia@ejemplo.com',
-      telefono: '600 000 004'
-    }
+  activities: [
+    {"id":"caixaforum-dinosaurios","categoria":"Exposición","lugar":"CaixaForum Palma","titulo":"Dinosaurios de la Patagonia","descripcion":"Visitaremos la exposición Dinosaurios de la Patagonia para descubrir fósiles y esqueletos prehistóricos mientras compartimos curiosidades entre generaciones.","web":"https://caixaforum.org/es/palma","foto":"img/actividades/dinosaurios.jpg"},
+    {"id":"esbaluard-arte","categoria":"Museo","lugar":"Es Baluard Museu","titulo":"Arte para reflexionar","descripcion":"Recorreremos la exposición de Luis Camnitzer para descubrir cómo el arte y el lenguaje despiertan nuevas miradas y conversaciones compartidas.","web":"https://www.esbaluard.org","foto":"img/sitios/es-baluard.jpg"},
+    {"id":"flassaders-croche","categoria":"Taller","lugar":"Centre Flassaders","titulo":"Entre hilos y recuerdos","descripcion":"Un taller gratuito de croché abierto a todas las edades. Aprenderemos puntos básicos, trucos de ganchillo y disfrutaremos de una mañana de conversación.","web":"https://www.flassaders.org","foto":"img/sitios/croche.jpg"},
+    {"id":"teatre-principal-clasico","categoria":"Teatro","lugar":"Teatre Principal de Palma","titulo":"Tarde de teatro clásico","descripcion":"Asistiremos juntos a una función en el histórico teatro de la calle de la Riera y cerraremos la tarde comentando la obra con un café cerca.","web":"https://www.teatreprincipal.com","foto":"img/sitios/teatre-principal.jpg"},
+    {"id":"xesc-forteza-humor","categoria":"Teatro","lugar":"Teatre Municipal Xesc Forteza","titulo":"Humor y escena mallorquina","descripcion":"Una sesión cercana de comedia y teatro contemporáneo en la plaza de Miquel Maura para reír, compartir impresiones y descubrir talento local.","web":"https://www.teatreprincipal.com","foto":"img/sitios/teatro-telon.jpg"},
+    {"id":"son-moix-partido","categoria":"Partido","lugar":"Estadi Mallorca Son Moix","titulo":"Tarde de partido y afición","descripcion":"Viviremos el ambiente de un partido en Palma compartiendo bufanda, recuerdos de otras temporadas y mucha emoción en la grada.","web":"https://www.rcdmallorca.es","foto":"img/sitios/son-moix-partit.jpg"},
+    {"id":"auditorium-concierto","categoria":"Concierto","lugar":"Auditòrium de Palma","titulo":"Concierto frente al mar","descripcion":"Una velada musical en el Paseo Marítimo con jazz y música clásica para escuchar en compañía y charlar antes y después del concierto.","web":"https://auditoriumpalma.com","foto":"img/sitios/concierto.jpg"},
+    {"id":"dalt-murada-atardecer","categoria":"Mirador","lugar":"Mirador de Dalt Murada","titulo":"Atardecer junto a la muralla","descripcion":"Un paseo tranquilo sobre el Parc de la Mar para disfrutar de la luz de la tarde, la vista de la bahía y buenas fotos en compañía.","web":"https://www.google.com/maps/search/?api=1&query=39.56711,2.64732","foto":"img/sitios/parc-de-la-mar.jpg"},
+    {"id":"castell-bellver-vistas","categoria":"Mirador","lugar":"Castell de Bellver","titulo":"Vistas panorámicas de Palma","descripcion":"Subida tranquila al castillo circular del bosque de Bellver para contemplar toda la ciudad y la Tramuntana mientras compartimos historias.","web":"https://castelldebellver.palma.es","foto":"img/sitios/castell-bellver.jpg"},
+    {"id":"porto-pi-compras-cine","categoria":"Compras y cine","lugar":"Porto Pi Centro Comercial","titulo":"Tarde de tiendas y película","descripcion":"Daremos una vuelta tranquila por las tiendas de Porto Pi, merendaremos y terminaremos la tarde viendo una película en sus cines.","web":"https://www.portopicentro.es","foto":"img/sitios/porto-pi.jpg"},
+    {"id":"fashion-outlet-compras-cine","categoria":"Compras y cine","lugar":"Mallorca Fashion Outlet","titulo":"Paseo de compras y sesión de cine","descripcion":"Una salida a Marratxí para buscar gangas al aire libre, tomar algo en compañía y elegir juntos una película de la cartelera.","web":"https://www.mallorcafashionoutlet.com","foto":"img/sitios/fashion-outlet.jpg"},
+    {"id":"fan-compras-cine","categoria":"Compras y cine","lugar":"FAN Mallorca Shopping","titulo":"Escaparates, merienda y cine","descripcion":"Quedaremos en el FAN para mirar escaparates sin prisas, compartir una merienda y entrar al cine del centro comercial.","web":"https://fanmallorca.com","foto":"img/sitios/fan-mallorca.jpg"},
+    {"id":"nadal-academy-tenis","categoria":"Tenis","lugar":"Rafa Nadal Academy","titulo":"Mañana de tenis en Manacor","descripcion":"Visitaremos la academia de Manacor para ver entrenamientos, recordar grandes partidos y animarnos, quien quiera, a coger una raqueta.","web":"https://www.rafanadalacademy.com","foto":"img/sitios/tenis.jpg"},
+    {"id":"valldemossa-cartoixa","categoria":"Visita","lugar":"Cartoixa de Valldemossa","titulo":"Chopin y coca de patata","descripcion":"Recorreremos la cartuja donde pasó un invierno Chopin y pasearemos por el pueblo antes de probar su famosa coca de patata.","web":"https://cartoixadevalldemossa.com","foto":"img/sitios/cartoixa-valldemossa.jpg"},
+    {"id":"albufera-aves","categoria":"Naturaleza","lugar":"Parc Natural de s'Albufera","titulo":"Paseo entre aves","descripcion":"Una ruta llana y sencilla por el humedal de Muro para observar aves con prismáticos y respirar aire puro entre generaciones.","web":"","foto":"img/sitios/albufera.jpg"},
   ],
-
-  /* ---------- Lugares del mapa ----------
-     tipo: 'cafeteria' | 'residencia' | 'actividad'                */
+  profiles: [
+    {"id":"antonio","nombre":"Antonio Pérez","bio":"Excarpintero naval y estratega de ajedrez. Siempre listo para una partida y buenas historias del puerto de Palma.","foto":"img/perfiles/antonio.jpg","edad":78,"intereses":"Ajedrez, carpintería, historia marítima","lugar":"CaixaForum Palma","actividad":"Dinosaurios de la Patagonia","disponibilidad":"12/01/2027","gmail":"antonio.perez@ejemplo.com","telefono":"600 000 001"},
+    {"id":"carmen","nombre":"Carmen López","bio":"Librera jubilada y lectora incansable. Disfruta paseando por Sa Gerreria con parada obligada para un café con leche.","foto":"img/perfiles/carmen.jpg","edad":72,"intereses":"Novela mediterránea, paseos, tertulias","lugar":"Es Baluard Museu","actividad":"Arte para reflexionar","disponibilidad":"14/01/2027","gmail":"carmen.lopez@ejemplo.com","telefono":"600 000 002"},
+    {"id":"javier","nombre":"Javier Castro","bio":"Estudiante de Arquitectura apasionado por los patios mallorquines y las tardes de museo en buena compañía.","foto":"img/perfiles/javier-retrato.jpg","edad":21,"intereses":"Arquitectura, fotografía analógica, exposiciones","lugar":"CaixaForum Palma","actividad":"Dinosaurios de la Patagonia","disponibilidad":"12/01/2027","gmail":"javier.castro@ejemplo.com","telefono":"600 000 003"},
+    {"id":"lucia","nombre":"Lucía Martín","bio":"Diseñadora gráfica y aprendiz de repostera. Colecciona recetas de abuelas y cafeterías con luz natural.","foto":"img/perfiles/lucia.jpg","edad":24,"intereses":"Repostería tradicional, diseño, croché","lugar":"Centre Flassaders","actividad":"Entre hilos y recuerdos","disponibilidad":"19/01/2027","gmail":"lucia.martin@ejemplo.com","telefono":"600 000 004"},
+    {"id":"miquel","nombre":"Miquel Ferrer","bio":"Antiguo fotógrafo de carrete y amante del jazz en vinilo. Busca con quien comentar exposiciones de arte.","foto":"img/perfiles/miquel-retrato.jpg","edad":81,"intereses":"Fotografía en blanco y negro, jazz, museos","lugar":"Casal Solleric","actividad":"Arte para reflexionar","disponibilidad":"21/01/2027","gmail":"miquel.ferrer@ejemplo.com","telefono":"600 000 005"},
+    {"id":"aina","nombre":"Aina Soler","bio":"Enfermera joven fan del ganchillo y de las charlas sin prisas ni pantallas. Cree en la magia de escuchar.","foto":"img/perfiles/aina.jpg","edad":22,"intereses":"Croché, cerámica, senderismo suave","lugar":"Centre Flassaders","actividad":"Entre hilos y recuerdos","disponibilidad":"23/01/2027","gmail":"aina.soler@ejemplo.com","telefono":"600 000 006"},
+    {"id":"paquita","nombre":"Paquita Nadal","bio":"Maestra jubilada que conoce mil leyendas de Mallorca. Pinta acuarelas al sol y nunca dice no a una ensaimada.","foto":"img/perfiles/paquita-retrato.jpg","edad":76,"intereses":"Acuarela, leyendas locales, dominó","lugar":"Es Baluard Museu","actividad":"Arte para reflexionar","disponibilidad":"26/01/2027","gmail":"paquita.nadal@ejemplo.com","telefono":"600 000 007"},
+    {"id":"mateo","nombre":"Mateo Navarro","bio":"Informático que teletrabaja desde Palma y echa de menos la sobremesa con calma y una buena partida de ajedrez.","foto":"img/perfiles/mateo-retrato.jpg","edad":27,"intereses":"Ajedrez, cocina mallorquina, café de especialidad","lugar":"CaixaForum Palma","actividad":"Dinosaurios de la Patagonia","disponibilidad":"28/01/2027","gmail":"mateo.navarro@ejemplo.com","telefono":"600 000 008"},
+  ],
   places: [
-    /* Cafeterías */
-    { id: 'arabay',   tipo: 'cafeteria',  nombre: 'Arabay', direccion: 'Carrer del Sindicat, 5, 07002 Palma, Illes Balears', valoracion: 4, lat: 39.5745, lng: 2.6511, web: '', foto: '' },
-    { id: 'mdq',      tipo: 'cafeteria',  nombre: 'MDQ', direccion: 'Dirección de la cafetería, Palma', valoracion: 4, lat: 39.5686, lng: 2.6406, web: '', foto: '' },
-    { id: 'pes',      tipo: 'cafeteria',  nombre: 'Es Pes de sa Palla', direccion: 'Dirección de la cafetería, Palma', valoracion: 5, lat: 39.5725, lng: 2.6492, web: '', foto: '' },
-    { id: 'cafe4',    tipo: 'cafeteria',  nombre: 'Cafetería 4', direccion: 'Dirección de la cafetería, Palma', valoracion: 4, lat: 39.5690, lng: 2.6530, web: '', foto: '' },
-
-    /* Residencias */
-    { id: 'res1',     tipo: 'residencia', nombre: 'Residencia 1', direccion: 'Dirección de la residencia, Palma', valoracion: 4, lat: 39.5810, lng: 2.6560, web: '', foto: '' },
-    { id: 'res2',     tipo: 'residencia', nombre: 'Residencia 2', direccion: 'Dirección de la residencia, Palma', valoracion: 5, lat: 39.5650, lng: 2.6450, web: '', foto: '' },
-    { id: 'res3',     tipo: 'residencia', nombre: 'Residencia 3', direccion: 'Dirección de la residencia, Palma', valoracion: 4, lat: 39.5760, lng: 2.6390, web: '', foto: '' },
-    { id: 'res4',     tipo: 'residencia', nombre: 'Residencia 4', direccion: 'Dirección de la residencia, Palma', valoracion: 3, lat: 39.5700, lng: 2.6620, web: '', foto: '' },
-
-    /* Espacios con actividades */
-    { id: 'caixaforum', tipo: 'actividad', nombre: 'CaixaForum Palma', direccion: 'Plaça de Weyler, 3, 07001 Palma, Illes Balears', valoracion: 5, lat: 39.5734, lng: 2.6503, web: 'https://caixaforum.org/es/palma', foto: '' },
-    { id: 'baluard',    tipo: 'actividad', nombre: 'Es Baluard Museu', direccion: 'Plaça Porta de Santa Catalina, 10, 07012 Palma, Illes Balears', valoracion: 5, lat: 39.5668, lng: 2.6365, web: 'https://www.esbaluard.org', foto: '' },
-    { id: 'flassaders', tipo: 'actividad', nombre: 'Centre Flassaders', direccion: 'Carrer dels Flassaders, Palma, Illes Balears', valoracion: 4, lat: 39.5712, lng: 2.6525, web: 'https://www.palma.cat', foto: '' },
-    { id: 'act4',       tipo: 'actividad', nombre: 'Espacio de ejemplo', direccion: 'Dirección del espacio, Palma', valoracion: 4, lat: 39.5780, lng: 2.6470, web: '', foto: '' }
-  ]
+    {"id":"arabay","tipo":"cafeteria","secciones":["cafeteria"],"nombre":"Arabay Coffee","direccion":"Carrer del Sindicat, 5, 07002 Palma, Illes Balears","valoracion":5,"lat":39.571,"lng":2.65255,"web":"https://www.google.com/maps/search/?api=1&query=Arabay+Coffee+Carrer+del+Sindicat+5+Palma","foto":"img/lugares/cafe-arabay.jpg"},
+    {"id":"mdq","tipo":"cafeteria","secciones":["cafeteria"],"nombre":"MDQ Palma","direccion":"Avinguda de Jaume III, 9, 07012 Palma, Illes Balears","valoracion":4,"lat":39.57183,"lng":2.64534,"web":"https://www.google.com/maps/search/?api=1&query=MDQ+Avinguda+Jaume+III+9+Palma","foto":"img/lugares/cafe-mdq.jpg"},
+    {"id":"pes","tipo":"cafeteria","secciones":["cafeteria"],"nombre":"Cafè Es Pes de sa Palla","direccion":"Plaça del Pes de la Palla, 3, 07002 Palma, Illes Balears","valoracion":5,"lat":39.56816,"lng":2.65466,"web":"https://www.google.com/maps/search/?api=1&query=Es+Pes+de+sa+Palla+Palma","foto":"img/lugares/cafe-pes.jpg"},
+    {"id":"mistral","tipo":"cafeteria","secciones":["cafeteria"],"nombre":"Mistral Coffee House","direccion":"Plaça de Weyler, 2A, 07001 Palma, Illes Balears","valoracion":5,"lat":39.57178,"lng":2.64983,"web":"https://mistralcoffee.com","foto":"img/sitios/cafe-mistral.jpg"},
+    {"id":"molienda","tipo":"cafeteria","secciones":["cafeteria"],"nombre":"La Molienda","direccion":"Carrer del Bisbe Campins, 11, 07012 Palma, Illes Balears","valoracion":5,"lat":39.57833,"lng":2.65334,"web":"https://lamolienda.es","foto":"img/sitios/cafe-molienda.jpg"},
+    {"id":"rosevelvet","tipo":"cafeteria","secciones":["cafeteria"],"nombre":"Rosevelvet Bakery","direccion":"Carrer de la Missió, 15, 07003 Palma, Illes Balears","valoracion":4,"lat":39.5742,"lng":2.65108,"web":"https://rosevelvet.es","foto":"img/sitios/cafe-rosevelvet.jpg"},
+    {"id":"llar-ancians","tipo":"residencia","secciones":["residencia"],"nombre":"Residència Llar d'Ancians (IMAS)","direccion":"Carrer del General Riera, 115, 07010 Palma, Illes Balears","valoracion":4,"lat":39.59252,"lng":2.644,"web":"https://www.imasmallorca.net","foto":"img/sitios/residencia-cartas.jpg"},
+    {"id":"la-bonanova","tipo":"residencia","secciones":["residencia"],"nombre":"Residència La Bonanova (IMAS)","direccion":"Carrer de Francesc Vidal i Sureda, 72, 07015 Palma, Illes Balears","valoracion":5,"lat":39.55982,"lng":2.61008,"web":"https://www.imasmallorca.net","foto":"img/about-a.jpg"},
+    {"id":"domusvi-palma","tipo":"residencia","secciones":["residencia"],"nombre":"DomusVi Palma","direccion":"Camí dels Reis, 308, 07010 Palma, Illes Balears","valoracion":4,"lat":39.59777,"lng":2.6425,"web":"https://www.domusvi.es","foto":"img/sitios/residencia-mesa.jpg"},
+    {"id":"sant-josep","tipo":"residencia","secciones":["residencia"],"nombre":"Residència Sant Josep (IMAS)","direccion":"Carrer del General Riera, 17, 07003 Palma, Illes Balears","valoracion":4,"lat":39.58111,"lng":2.64628,"web":"https://www.imasmallorca.net","foto":"img/sitios/residencia-juego.jpg"},
+    {"id":"borenco","tipo":"residencia","secciones":["residencia"],"nombre":"Residencia Borenco","direccion":"Avinguda de Joan Miró, 61, 07015 Palma, Illes Balears","valoracion":4,"lat":39.56135,"lng":2.62504,"web":"","foto":"img/bigshot.jpg"},
+    {"id":"caixaforum","tipo":"actividad","secciones":["cultura"],"categoria":"Exposición","nombre":"CaixaForum Palma","direccion":"Plaça de Weyler, 3, 07001 Palma, Illes Balears","valoracion":5,"lat":39.57181,"lng":2.65016,"web":"https://caixaforum.org/es/palma","foto":"img/actividades/dinosaurios.jpg","plan":"Dinosaurios de la Patagonia"},
+    {"id":"baluard","tipo":"actividad","secciones":["cultura"],"categoria":"Museo","nombre":"Es Baluard Museu","direccion":"Plaça de la Porta de Santa Catalina, 10, 07012 Palma, Illes Balears","valoracion":5,"lat":39.57017,"lng":2.64103,"web":"https://www.esbaluard.org","foto":"img/sitios/es-baluard.jpg","plan":"Arte para reflexionar"},
+    {"id":"flassaders","tipo":"actividad","secciones":["cultura"],"categoria":"Taller","nombre":"Centre Flassaders","direccion":"Carrer de la Ferreria, 10, 07002 Palma, Illes Balears","valoracion":4,"lat":39.57072,"lng":2.6548,"web":"https://www.flassaders.org","foto":"img/sitios/croche.jpg","plan":"Entre hilos y recuerdos"},
+    {"id":"casal-solleric","tipo":"actividad","secciones":["cultura"],"categoria":"Exposición","nombre":"Casal Solleric","direccion":"Passeig del Born, 27, 07012 Palma, Illes Balears","valoracion":5,"lat":39.57085,"lng":2.64637,"web":"https://casalsolleric.palma.es","foto":"img/sitios/casal-solleric.jpg","plan":"Exposición y paseo por el Born"},
+    {"id":"fundacio-miro","tipo":"actividad","secciones":["cultura"],"categoria":"Museo","nombre":"Fundació Miró Mallorca","direccion":"Carrer de Saridakis, 29, 07015 Palma, Illes Balears","lat":39.55531,"lng":2.60883,"web":"https://miromallorca.com","foto":"img/sitios/fundacio-miro.jpg","plan":"Los talleres de Miró"},
+    {"id":"cartoixa-valldemossa","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Cartoixa de Valldemossa","direccion":"Plaça Cartoixa, 07170 Valldemossa, Illes Balears","lat":39.70876,"lng":2.62161,"web":"https://cartoixadevalldemossa.com","foto":"img/sitios/cartoixa-valldemossa.jpg","plan":"Chopin y coca de patata"},
+    {"id":"can-prunera","tipo":"actividad","secciones":["cultura"],"categoria":"Museo","nombre":"Can Prunera Museu Modernista","direccion":"Carrer de sa Lluna, 90, 07100 Sóller, Illes Balears","lat":39.76778,"lng":2.71813,"web":"https://canprunera.com","foto":"img/sitios/can-prunera.jpg","plan":"Modernismo en Sóller"},
+    {"id":"tren-soller","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Tren y tranvía de Sóller","direccion":"Plaça d'Espanya, 6, 07100 Sóller, Illes Balears","lat":39.76494,"lng":2.71516,"web":"https://trendesoller.com","foto":"img/sitios/tramvia-soller.jpg","plan":"Viaje en tren de madera"},
+    {"id":"santuari-lluc","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Santuari de Lluc","direccion":"Plaça dels Peregrins, 1, 07315 Escorca, Illes Balears","lat":39.82292,"lng":2.88481,"web":"https://www.lluc.net","foto":"img/sitios/santuari-lluc.jpg","plan":"Visita al santuario de Lluc"},
+    {"id":"pollentia","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Ciutat romana de Pol·lèntia","direccion":"Alcúdia, 07400, Illes Balears","lat":39.84917,"lng":3.12242,"web":"","foto":"img/sitios/pollentia.jpg","plan":"Paseo por la Alcúdia romana"},
+    {"id":"ses-paisses","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Poblat talaiòtic de ses Païsses","direccion":"Ses Païsses, 07570 Artà, Illes Balears","lat":39.6872,"lng":3.35367,"web":"","foto":"img/sitios/ses-paisses.jpg","plan":"Historias de talayots"},
+    {"id":"castell-capdepera","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Castell de Capdepera","direccion":"Carrer del Castell, 07580 Capdepera, Illes Balears","lat":39.70448,"lng":3.43306,"web":"https://www.castellcapdepera.com","foto":"img/sitios/castell-capdepera.jpg","plan":"Murallas y vistas al mar"},
+    {"id":"santuari-cura","tipo":"actividad","secciones":["cultura"],"categoria":"Patrimonio","nombre":"Santuari de Cura","direccion":"Puig de Randa, Ma-5018, 07199 Algaida, Illes Balears","lat":39.52758,"lng":2.92602,"web":"https://www.santuaridecura.com","foto":"img/sitios/santuari-cura.jpg","plan":"Merienda en el Puig de Randa"},
+    {"id":"teatre-principal","tipo":"actividad","secciones":["espectaculo"],"categoria":"Teatro","nombre":"Teatre Principal de Palma","direccion":"Carrer de la Riera, 2, 07003 Palma, Illes Balears","valoracion":5,"lat":39.57161,"lng":2.65064,"web":"https://www.teatreprincipal.com","foto":"img/sitios/teatre-principal.jpg","plan":"Tarde de teatro clásico"},
+    {"id":"teatre-xesc-forteza","tipo":"actividad","secciones":["espectaculo"],"categoria":"Teatro","nombre":"Teatre Municipal Xesc Forteza","direccion":"Plaça de Miquel Maura, 1, 07001 Palma, Illes Balears","valoracion":4,"lat":39.56612,"lng":2.65371,"web":"https://www.teatreprincipal.com","foto":"img/sitios/teatro-telon.jpg","plan":"Humor y escena mallorquina"},
+    {"id":"auditorium-palma","tipo":"actividad","secciones":["espectaculo"],"categoria":"Concierto","nombre":"Auditòrium de Palma","direccion":"Avinguda de Gabriel Roca, 18, 07014 Palma, Illes Balears","valoracion":5,"lat":39.56738,"lng":2.62908,"web":"https://auditoriumpalma.com","foto":"img/sitios/concierto.jpg","plan":"Concierto frente al mar"},
+    {"id":"trui-teatre","tipo":"actividad","secciones":["espectaculo"],"categoria":"Concierto","nombre":"Trui Teatre","direccion":"Camí de Son Rapinya, 29, 07013 Palma, Illes Balears","valoracion":4,"lat":39.5832,"lng":2.6193,"web":"https://truiteatre.es","foto":"img/sitios/concierto-piano.jpg","plan":"Noche de música en directo"},
+    {"id":"teatre-inca","tipo":"actividad","secciones":["espectaculo"],"categoria":"Teatro","nombre":"Teatre Principal d'Inca","direccion":"Carrer de Martí Metge, 07300 Inca, Illes Balears","lat":39.7227,"lng":2.90941,"web":"https://teatreprincipalinca.com","foto":"img/sitios/teatro-butacas.jpg","plan":"Función de tarde en Inca"},
+    {"id":"teatre-manacor","tipo":"actividad","secciones":["espectaculo"],"categoria":"Teatro","nombre":"Teatre Municipal de Manacor","direccion":"Manacor, 07500, Illes Balears","lat":39.56979,"lng":3.21971,"web":"https://teatredemanacor.cat","foto":"img/sitios/teatro-escena.jpg","plan":"Función de tarde en Manacor"},
+    {"id":"teatre-arta","tipo":"actividad","secciones":["espectaculo"],"categoria":"Teatro","nombre":"Teatre d'Artà","direccion":"Carrer del Teatre, 07570 Artà, Illes Balears","lat":39.69292,"lng":3.35065,"web":"","foto":"img/sitios/teatre-arta.jpg","plan":"Teatro y paseo por Artà"},
+    {"id":"porto-pi","tipo":"actividad","secciones":["compras","cine"],"categoria":"Compras y cine","nombre":"Porto Pi Centro Comercial","direccion":"Avinguda de Gabriel Roca, 54, 07015 Palma, Illes Balears","lat":39.5514,"lng":2.621,"web":"https://www.portopicentro.es","foto":"img/sitios/porto-pi.jpg","plan":"Tarde de tiendas y película"},
+    {"id":"fashion-outlet","tipo":"actividad","secciones":["compras","cine"],"categoria":"Compras y cine","nombre":"Mallorca Fashion Outlet","direccion":"Autovía Palma-Inca, km 7,1, 07141 Marratxí, Illes Balears","lat":39.63235,"lng":2.73206,"web":"https://www.mallorcafashionoutlet.com","foto":"img/sitios/fashion-outlet.jpg","plan":"Paseo de compras y sesión de cine"},
+    {"id":"fan-mallorca","tipo":"actividad","secciones":["compras","cine"],"categoria":"Compras y cine","nombre":"FAN Mallorca Shopping","direccion":"Avinguda del Cardenal Rossell, 07007 Palma, Illes Balears","lat":39.55303,"lng":2.70678,"web":"https://fanmallorca.com","foto":"img/sitios/fan-mallorca.jpg","plan":"Escaparates, merienda y cine"},
+    {"id":"ocimax","tipo":"actividad","secciones":["cine"],"categoria":"Cine","nombre":"Cines Ocimax (Aficine)","direccion":"Carrer del Bisbe Pere de Puigdorfila, 07010 Palma, Illes Balears","lat":39.59519,"lng":2.64847,"web":"https://aficine.com","foto":"img/sitios/cine-sala.jpg","plan":"Película y palomitas"},
+    {"id":"cineciutat","tipo":"actividad","secciones":["cine"],"categoria":"Cine","nombre":"CineCiutat","direccion":"S'Escorxador, Carrer de l'Emperadriu Eugènia, 6, 07010 Palma, Illes Balears","lat":39.58495,"lng":2.64941,"web":"https://cineciutat.org","foto":"img/sitios/escorxador.jpg","plan":"Cinefórum con café"},
+    {"id":"mercat-olivar","tipo":"actividad","secciones":["compras"],"categoria":"Mercado","nombre":"Mercat de l'Olivar","direccion":"Plaça de l'Olivar, 4, 07002 Palma, Illes Balears","lat":39.57387,"lng":2.6535,"web":"https://www.mercatolivar.com","foto":"img/sitios/mercat-olivar.jpg","plan":"Compra y aperitivo en el mercado"},
+    {"id":"mercat-sineu","tipo":"actividad","secciones":["compras"],"categoria":"Mercado","nombre":"Mercat de Sineu","direccion":"Sa Plaça, 07510 Sineu, Illes Balears","lat":39.64295,"lng":3.01031,"web":"","foto":"img/sitios/sineu.jpg","plan":"Mañana de mercado en Sineu"},
+    {"id":"mercat-santanyi","tipo":"actividad","secciones":["compras"],"categoria":"Mercado","nombre":"Mercat de Santanyí","direccion":"Plaça Major, 07650 Santanyí, Illes Balears","lat":39.35435,"lng":3.1287,"web":"","foto":"img/sitios/santanyi.jpg","plan":"Mañana de mercado en Santanyí"},
+    {"id":"estadi-son-moix","tipo":"actividad","secciones":["deporte"],"categoria":"Fútbol","nombre":"Estadi Mallorca Son Moix","direccion":"Camí dels Reis, s/n, 07013 Palma, Illes Balears","valoracion":5,"lat":39.58993,"lng":2.63012,"web":"https://www.rcdmallorca.es","foto":"img/sitios/son-moix.jpg","plan":"Tarde de partido y afición"},
+    {"id":"palau-son-moix","tipo":"actividad","secciones":["deporte"],"categoria":"Pabellón","nombre":"Palau Municipal d'Esports Son Moix","direccion":"Camí de la Vileta, 40, 07011 Palma, Illes Balears","valoracion":4,"lat":39.58734,"lng":2.62782,"web":"https://www.palma.cat","foto":"img/sitios/palau-son-moix.jpg","plan":"Partido de fútbol sala o baloncesto"},
+    {"id":"velodrom","tipo":"actividad","secciones":["deporte"],"categoria":"Ciclismo","nombre":"Velòdrom Illes Balears","direccion":"Carrer de l'Uruguai, 07010 Palma, Illes Balears","lat":39.58817,"lng":2.64302,"web":"","foto":"img/sitios/velodrom.jpg","plan":"Tarde de ciclismo en pista"},
+    {"id":"hipodrom-son-pardo","tipo":"actividad","secciones":["deporte"],"categoria":"Hípica","nombre":"Hipòdrom de Son Pardo","direccion":"Carrer de San Francisco de Sales, 07009 Palma, Illes Balears","lat":39.59719,"lng":2.65887,"web":"https://www.instituthipicdemallorca.com","foto":"img/sitios/hipodromo.jpg","plan":"Carreras de trote"},
+    {"id":"hipodrom-manacor","tipo":"actividad","secciones":["deporte"],"categoria":"Hípica","nombre":"Hipòdrom de Manacor","direccion":"Ma-15C, Son Talent, 07500 Manacor, Illes Balears","lat":39.57874,"lng":3.21688,"web":"","foto":"img/sitios/hipodromo-trote.jpg","plan":"Carreras de trote en Manacor"},
+    {"id":"nadal-academy","tipo":"actividad","secciones":["deporte"],"categoria":"Tenis","nombre":"Rafa Nadal Academy","direccion":"Carretera de Cales de Mallorca, 07500 Manacor, Illes Balears","lat":39.55869,"lng":3.21409,"web":"https://www.rafanadalacademy.com","foto":"img/sitios/tenis.jpg","plan":"Mañana de tenis en Manacor"},
+    {"id":"mirador-dalt-murada","tipo":"actividad","secciones":["naturaleza"],"categoria":"Mirador","nombre":"Mirador de Dalt Murada","direccion":"Plaça de la Seu / Parc de la Mar, 07001 Palma, Illes Balears","valoracion":5,"lat":39.56711,"lng":2.64732,"web":"","foto":"img/sitios/parc-de-la-mar.jpg","plan":"Atardecer junto a la muralla"},
+    {"id":"castell-bellver","tipo":"actividad","secciones":["naturaleza"],"categoria":"Mirador","nombre":"Castell de Bellver","direccion":"Carrer de Camilo José Cela, s/n, 07014 Palma, Illes Balears","valoracion":5,"lat":39.56386,"lng":2.61878,"web":"https://castelldebellver.palma.es","foto":"img/sitios/castell-bellver.jpg","plan":"Vistas panorámicas de Palma"},
+    {"id":"mirador-na-burguesa","tipo":"actividad","secciones":["naturaleza"],"categoria":"Mirador","nombre":"Mirador de Na Burguesa","direccion":"Camí de Na Burguesa, 07015 Palma, Illes Balears","valoracion":5,"lat":39.56589,"lng":2.59449,"web":"","foto":"img/sitios/mirador-na-burguesa.jpg","plan":"Ruta al mirador con vistas a la bahía"},
+    {"id":"mirador-colomer","tipo":"actividad","secciones":["naturaleza"],"categoria":"Mirador","nombre":"Mirador es Colomer (Formentor)","direccion":"Ma-2210, 07470 Pollença, Illes Balears","lat":39.93098,"lng":3.11239,"web":"","foto":"img/sitios/formentor-u.jpg","plan":"Excursión a Formentor"},
+    {"id":"albufera","tipo":"actividad","secciones":["naturaleza"],"categoria":"Parque natural","nombre":"Parc Natural de s'Albufera","direccion":"Avinguda de s'Albufera, 07458 Muro, Illes Balears","lat":39.8003,"lng":3.11875,"web":"","foto":"img/sitios/albufera.jpg","plan":"Paseo entre aves"},
+    {"id":"mondrago","tipo":"actividad","secciones":["naturaleza"],"categoria":"Parque natural","nombre":"Parc Natural de Mondragó","direccion":"Camí de Cala Mondragó, 07691 Santanyí, Illes Balears","lat":39.35254,"lng":3.18914,"web":"","foto":"img/sitios/mondrago.jpg","plan":"Paseo por las calas de Mondragó"},
+    {"id":"es-trenc","tipo":"actividad","secciones":["naturaleza"],"categoria":"Playa","nombre":"Platja des Trenc","direccion":"Camí d'es Trenc, 07638 Campos, Illes Balears","lat":39.34045,"lng":2.99511,"web":"","foto":"img/sitios/es-trenc.jpg","plan":"Caminata junto al mar"},
+    {"id":"sa-calobra","tipo":"actividad","secciones":["naturaleza"],"categoria":"Playa","nombre":"Sa Calobra i Torrent de Pareis","direccion":"Ma-2141, 07315 Escorca, Illes Balears","lat":39.85066,"lng":2.79985,"web":"","foto":"img/sitios/sa-calobra.jpg","plan":"Excursión a sa Calobra"},
+    {"id":"embassament-cuber","tipo":"actividad","secciones":["naturaleza"],"categoria":"Ruta","nombre":"Embassament de Cúber","direccion":"Ma-10, 07315 Escorca, Illes Balears","lat":39.78441,"lng":2.78894,"web":"","foto":"img/sitios/embassament-cuber.jpg","plan":"Vuelta suave al embalse"},
+    {"id":"jardins-alfabia","tipo":"actividad","secciones":["naturaleza"],"categoria":"Jardines","nombre":"Jardins d'Alfàbia","direccion":"Ma-11, 07110 Bunyola, Illes Balears","lat":39.71608,"lng":2.69278,"web":"https://www.jardinesdealfabia.com","foto":"img/sitios/jardins-alfabia.jpg","plan":"Paseo entre fuentes y palmeras"},
+    {"id":"coves-drac","tipo":"actividad","secciones":["naturaleza"],"categoria":"Cuevas","nombre":"Coves del Drac","direccion":"Carretera de les Coves, 07680 Porto Cristo, Illes Balears","lat":39.53581,"lng":3.33025,"web":"https://www.cuevasdeldrach.com","foto":"img/sitios/coves-drac.jpg","plan":"Música en el lago Martel"},
+    {"id":"sant-salvador","tipo":"actividad","secciones":["naturaleza"],"categoria":"Mirador","nombre":"Santuari de Sant Salvador","direccion":"Ma-4011, 07200 Felanitx, Illes Balears","lat":39.45551,"lng":3.18571,"web":"","foto":"img/sitios/sant-salvador.jpg","plan":"Vistas desde Sant Salvador"},
+  ],
+  feed: [
+    {"id":"post-ajedrez","categoria":"Encuentros","fecha":"2026-12-18","titulo":"Tarde de ajedrez y café al sol","resumen":"Dos generaciones compartiendo partida, anécdotas y expresos en la terraza de una cafetería colaboradora de Palma.","foto":"img/feed/ajedrez.jpg"},
+    {"id":"post-caixaforum","categoria":"Actividades","fecha":"2026-12-15","titulo":"Visita guiada a Dinosaurios de la Patagonia","resumen":"Una mañana de descubrimiento entre fósiles gigantes, curiosidad compartida y buena conversación al salir.","foto":"img/actividades/dinosaurios.jpg"},
+    {"id":"post-ensaimada","categoria":"Cafeterías","fecha":"2026-12-11","titulo":"Meriendas lentas en el centro de Palma","resumen":"Dos cafés con leche recién hechos y una ensaimada para empezar una conversación que dura toda la tarde.","foto":"img/lugares/cafe-arabay.jpg"},
+    {"id":"post-paseo","categoria":"Comunidad","fecha":"2026-12-08","titulo":"Paseos por las calles de piedra","resumen":"Antonio y Aina recorrieron el casco antiguo compartiendo historias del barrio antes de sentarse a tomar algo.","foto":"img/about-c.jpg"},
+    {"id":"post-fotografia","categoria":"Encuentros","fecha":"2026-12-04","titulo":"Recuerdos en carrete y un café caliente","resumen":"Una cámara analógica, dos miradas distintas y un café compartido para guardar momentos que no se olvidan.","foto":"img/hero.jpg"},
+    {"id":"post-comunidad","categoria":"Comunidad","fecha":"2026-12-01","titulo":"Risas que acortan la distancia","resumen":"Cada encuentro semanal demuestra que no hace falta mucho tiempo: solo ganas de escuchar y compartir mesa.","foto":"img/about-a.jpg"},
+  ],
 };
