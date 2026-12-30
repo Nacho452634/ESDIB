@@ -2,35 +2,25 @@
    CAFÈ PENDENT · Mapa
    Marcadores de toda Mallorca, apartados (cultura, deportes,
    compras, cine…) y buscador. Pinta los datos de js/data.js
-   y los actualiza con /api/places.
+   y los actualiza con /api/places y /api/categorias (MongoDB).
    ========================================================= */
 (() => {
   'use strict';
 
   const { $, $$, esc, fondo, sincronizar } = window.CP;
   let { places } = window.CP_DATA;
+  let categorias = window.CP_DATA.categories || [];
   const mapEl = $('#map');
   const listEl = $('#places');
   const searchEl = $('#buscar');
   if (!mapEl || !listEl) return;
 
-  /* ---------- Apartados del mapa ---------- */
-  const SECTIONS = [
-    { id: 'cafeteria', label: 'Cafeterías', color: '#8a4b2a' },
-    { id: 'residencia', label: 'Residencias', color: '#7a5aa6' },
-    { id: 'cultura', label: 'Cultura', color: '#b3263a' },
-    { id: 'espectaculo', label: 'Teatro y música', color: '#c2417c' },
-    { id: 'cine', label: 'Cine', color: '#33415c' },
-    { id: 'compras', label: 'Compras', color: '#c77700' },
-    { id: 'deporte', label: 'Deportes', color: '#1f6fb2' },
-    { id: 'naturaleza', label: 'Naturaleza', color: '#3c7d3f' },
-  ];
-  // Un lugar puede estar en varios apartados (p. ej. compras y cine)
-  const sectionsOf = (p) => {
-    if (Array.isArray(p.secciones) && p.secciones.length) return p.secciones;
-    return [p.tipo === 'actividad' ? 'cultura' : p.tipo];
-  };
-  const colorOf = (p) => (SECTIONS.find((s) => s.id === sectionsOf(p)[0]) || { color: '#e4572e' }).color;
+  /* ---------- Categorías del mapa (filtros) ----------
+     Vienen de la colección "categorias" de MongoDB: { id, nombre, color }.
+     Cada lugar guarda en "categorias" los id de las suyas (puede tener varias,
+     p. ej. compras y cine); la primera decide el color del marcador.       */
+  const categoriasDe = (p) => (Array.isArray(p.categorias) ? p.categorias : []);
+  const colorOf = (p) => (categorias.find((c) => c.id === categoriasDe(p)[0]) || { color: '#e4572e' }).color;
 
   let filter = 'todo';
   let query = '';
@@ -43,9 +33,12 @@
   if (hasMap) {
     map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: true }).setView([39.62, 2.95], 10);
     L.control.zoom({ position: 'topright' }).addTo(map);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Mapa base de Esri: funciona sin clave y en cualquier navegador.
+    // (tile.openstreetmap.org da "Access blocked" si el navegador no envía
+    // la cabecera Referer, como hace Brave; CARTO ya pide clave de API.)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      attribution: 'Tiles &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
     }).addTo(map);
     // Con la isla entera a la vista los marcadores se hacen más pequeños
     const markZoom = () => mapEl.classList.toggle('is-far', map.getZoom() < 13);
@@ -68,7 +61,7 @@
         iconAnchor: [17, 34],
         popupAnchor: [0, -30],
       });
-      const tag = p.categoria ? `<br><small>${esc(p.categoria)}</small>` : '';
+      const tag = p.etiqueta ? `<br><small>${esc(p.etiqueta)}</small>` : '';
       const web = p.web ? `<br><a href="${esc(p.web)}" target="_blank" rel="noopener">Ver web</a>` : '';
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.lat},${p.lng}`)}`;
       const sep = web ? ' · ' : '<br>';
@@ -99,8 +92,8 @@
 
   function visible() {
     const q = norm(query.trim());
-    return places.filter((p) => (filter === 'todo' || sectionsOf(p).includes(filter))
-      && (!q || norm(`${p.nombre} ${p.direccion} ${p.categoria || ''} ${p.plan || ''}`).includes(q)));
+    return places.filter((p) => (filter === 'todo' || categoriasDe(p).includes(filter))
+      && (!q || norm(`${p.nombre} ${p.direccion} ${p.etiqueta || ''} ${p.plan || ''}`).includes(q)));
   }
 
   function render() {
@@ -109,7 +102,7 @@
       listEl.innerHTML = '<p class="places__empty">No hemos encontrado ningún lugar con esa búsqueda.</p>';
     } else {
       listEl.innerHTML = list.map((p) => {
-        const tag = p.categoria ? `<span class="place__tag">${esc(p.categoria)}</span>` : '';
+        const tag = p.etiqueta ? `<span class="place__tag">${esc(p.etiqueta)}</span>` : '';
         return `<article class="place${p.id === selected ? ' is-selected' : ''}" data-id="${esc(p.id)}">
           <div class="place__img media"${fondo(p.foto)} aria-hidden="true"></div>
           <div class="place__info">
@@ -163,11 +156,13 @@
   /* ---------- Eventos ---------- */
   const chipsEl = $('#chips');
   function renderChips() {
-    const used = SECTIONS.filter((s) => places.some((p) => sectionsOf(p).includes(s.id)));
-    chipsEl.innerHTML = [{ id: 'todo', label: 'Todo' }, ...used].map((s) => {
-      const on = s.id === filter;
-      const dot = s.color ? `<i class="chip__dot" style="background:${s.color}"></i>` : '';
-      return `<button class="chip${on ? ' is-active' : ''}" type="button" data-filter="${s.id}" aria-pressed="${on}">${dot}${s.label}</button>`;
+    // Solo se muestran las categorías que tienen algún lugar
+    const usadas = categorias.filter((c) => places.some((p) => categoriasDe(p).includes(c.id)));
+    if (filter !== 'todo' && !usadas.some((c) => c.id === filter)) filter = 'todo';
+    chipsEl.innerHTML = [{ id: 'todo', nombre: 'Todo' }, ...usadas].map((c) => {
+      const on = c.id === filter;
+      const dot = c.color ? `<i class="chip__dot" style="background:${esc(c.color)}"></i>` : '';
+      return `<button class="chip${on ? ' is-active' : ''}" type="button" data-filter="${esc(c.id)}" aria-pressed="${on}">${dot}${esc(c.nombre)}</button>`;
     }).join('');
   }
 
@@ -209,10 +204,17 @@
   rebuildMarkers();
   render();
 
-  sincronizar('/api/places', places, (remotos) => {
-    places = remotos;
+  const repintar = () => {
     renderChips();
     rebuildMarkers();
     render();
+  };
+  sincronizar('/api/categorias', categorias, (remotas) => {
+    categorias = remotas;
+    repintar();
+  });
+  sincronizar('/api/places', places, (remotos) => {
+    places = remotos;
+    repintar();
   });
 })();

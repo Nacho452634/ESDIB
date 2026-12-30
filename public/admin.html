@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración · Cafè Pendent</title>
+  <!-- Que los buscadores no muestren el panel -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Livvic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ============ ENTRADA (contraseña) ============ -->
+  <main class="login" id="vista-login">
+    <form class="login__caja" id="form-login">
+      <img src="img/isotipo-vino.svg" alt="" class="login__logo">
+      <h1>Panel de administración</h1>
+      <p>Introduce la contraseña del backend para gestionar el contenido de la web.</p>
+      <label class="sr-only" for="login-clave">Contraseña</label>
+      <input class="campo" id="login-clave" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+      <p class="aviso aviso--error" id="login-error" role="alert" hidden></p>
+      <button class="boton" type="submit">Entrar</button>
+      <a class="enlace" href="index.html">← Volver a la web</a>
+    </form>
+  </main>
+
+  <!-- ============ PANEL ============ -->
+  <div class="panel" id="vista-panel" hidden>
+    <header class="barra">
+      <a class="barra__marca" href="index.html" title="Ver la web">
+        <img src="img/isotipo-vino.svg" alt="">
+        <span>Cafè Pendent <small>· Administración</small></span>
+      </a>
+      <button class="boton boton--suave" type="button" id="boton-salir">Salir</button>
+    </header>
+
+    <nav class="pestanas" id="pestanas" aria-label="Secciones del panel"></nav>
+
+    <main class="contenido">
+      <div class="cabecera-seccion">
+        <div>
+          <h1 id="seccion-titulo"></h1>
+          <p class="seccion-ayuda" id="seccion-ayuda"></p>
+        </div>
+        <div class="herramientas">
+          <label class="sr-only" for="buscador">Buscar</label>
+          <input class="campo campo--buscar" id="buscador" type="search" placeholder="Buscar…">
+          <button class="boton" type="button" id="boton-nuevo">+ Añadir</button>
+        </div>
+      </div>
+
+      <p class="aviso aviso--error" id="seccion-error" role="alert" hidden></p>
+
+      <!-- Subida de fotos (solo en la pestaña Fotos) -->
+      <form class="subida" id="form-subida" hidden>
+        <label class="boton boton--suave">
+          Elegir imágenes
+          <input type="file" id="subida-archivos" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        </label>
+        <span id="subida-nombres" class="subida__nombres">Ningún archivo elegido</span>
+        <input class="campo" id="subida-descripcion" type="text" placeholder="Descripción (opcional)">
+        <button class="boton" type="submit">Subir</button>
+      </form>
+
+      <div id="lista" class="lista" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- ============ EDITOR (ventana) ============ -->
+  <dialog class="editor" id="editor" aria-labelledby="editor-titulo">
+    <form id="form-editor" novalidate>
+      <header class="editor__cabecera">
+        <h2 id="editor-titulo"></h2>
+        <button class="editor__cerrar" type="button" id="editor-cerrar" aria-label="Cerrar">×</button>
+      </header>
+      <div class="editor__campos" id="editor-campos"></div>
+      <p class="aviso aviso--error" id="editor-error" role="alert" hidden></p>
+      <footer class="editor__pie">
+        <button class="boton boton--suave" type="button" id="editor-cancelar">Cancelar</button>
+        <button class="boton" type="submit" id="editor-guardar">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ CONFIRMAR BORRADO ============ -->
+  <dialog class="editor editor--pequeno" id="confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog">
+      <header class="editor__cabecera">
+        <h2 id="confirmar-titulo">¿Borrar?</h2>
+      </header>
+      <p class="confirmar__texto" id="confirmar-texto"></p>
+      <footer class="editor__pie">
+        <button class="boton boton--suave" value="no">Cancelar</button>
+        <button class="boton boton--peligro" value="si">Borrar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

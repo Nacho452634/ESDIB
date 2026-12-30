@@ -21,6 +21,10 @@ export const cabeceras = helmet({
       'img-src': ["'self'", 'https:', 'data:', 'blob:'],
     },
   },
+  // Helmet pone "no-referrer" por defecto, y los servidores de mapas de
+  // OpenStreetMap bloquean (403 "Access blocked") las peticiones sin Referer.
+  // Así se envía solo el dominio de la web (sin rutas ni datos) a otros sitios.
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
 });
 
 function igualSeguro(a, b) {
@@ -55,6 +59,7 @@ export function protegerApi(req, res, next) {
   const ruta = req.path.toLowerCase();
   if (req.method === 'POST' && /^\/api\/inscripciones\/?$/.test(ruta)) return next();
   const protegida =
+    ruta.startsWith('/api/admin') ||
     ruta.startsWith('/api/inscripciones') ||
     (ruta.startsWith('/api/') && req.method !== 'GET');
   return protegida ? requiereClave(req, res, next) : next();

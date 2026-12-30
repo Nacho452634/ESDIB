@@ -31,6 +31,9 @@ app.use(express.static(publicDir));
 app.get(['/health', '/api/health'], (req, res) => {
   res.json({ ok: true, mongo: Boolean(getDb()), blob: Boolean(blobContainer) });
 });
+// Panel de administración (admin.html): comprueba la contraseña al entrar.
+// La protección la pone protegerApi (src/seguridad.js).
+app.get('/api/admin/comprobar', (req, res) => res.json({ ok: true }));
 app.use('/api/inscripciones', rutasInscripciones);
 app.use('/api/fotos', rutasFotos);
 app.use('/api', rutasCatalogo);

@@ -11,7 +11,13 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
-    "datos": "node scripts/generar-datos.js"
+    "datos": "node scripts/generar-datos.js",
+    "migrar": "node scripts/migrar-categorias.js"
+  },
+  "nodemonConfig": {
+    "watch": ["server.js", "src", ".env"],
+    "ext": "js,json,env",
+    "ignore": ["public/*", "node_modules/*"]
   },
   "keywords": [],
   "author": "",

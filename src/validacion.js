@@ -1,8 +1,6 @@
 // Validación y limpieza de los datos que llegan a la API
 import crypto from 'node:crypto';
 
-const TIPOS_LUGAR = ['cafeteria', 'residencia', 'actividad'];
-const SECCIONES_MAPA = ['cafeteria', 'residencia', 'cultura', 'espectaculo', 'cine', 'compras', 'deporte', 'naturaleza'];
 
 // ===== Utilidades =====
 function parseIntegerField(value, fieldName, { min, max } = {}) {
@@ -67,19 +65,16 @@ export function normalizeInscripcionPayload(body) {
   };
 }
 
+// Lugar del mapa. Que sus categorías existan de verdad en la colección
+// "categorias" lo comprueba la ruta (src/rutas/catalogo.js), porque hay que consultar MongoDB.
 export function normalizePlacePayload(body) {
-  const { id, tipo, secciones, categoria, nombre, direccion, valoracion, lat, lng, web, foto, plan } = body;
-  if (!nombre || !tipo) throw new Error('Los campos "nombre" y "tipo" son obligatorios');
-  if (!TIPOS_LUGAR.includes(String(tipo).trim())) {
-    throw new Error(`El campo "tipo" debe ser uno de: ${TIPOS_LUGAR.join(', ')}`);
-  }
-  const listaSecciones = [].concat(secciones ?? []).map((s) => String(s).trim()).filter(Boolean);
-  if (listaSecciones.some((s) => !SECCIONES_MAPA.includes(s))) {
-    throw new Error(`El campo "secciones" solo admite: ${SECCIONES_MAPA.join(', ')}`);
-  }
+  const { id, categorias, etiqueta, nombre, direccion, valoracion, lat, lng, web, foto, plan } = body;
+  if (!nombre) throw new Error('El campo "nombre" es obligatorio');
+  const listaCategorias = [...new Set([].concat(categorias ?? []).map((c) => String(c).trim()).filter(Boolean))];
+  if (!listaCategorias.length) throw new Error('Elige al menos una categoría');
   const latNum = Number(lat);
   const lngNum = Number(lng);
-  if (Number.isNaN(latNum) || Number.isNaN(lngNum)) {
+  if (lat === '' || lng === '' || Number.isNaN(latNum) || Number.isNaN(lngNum)) {
     throw new Error('Los campos "lat" y "lng" deben ser coordenadas numéricas válidas');
   }
   if (!isValidUrlOrPath(web) || !isValidUrlOrPath(foto)) {
@@ -87,9 +82,8 @@ export function normalizePlacePayload(body) {
   }
   return {
     id: normalizeText(id) || crypto.randomUUID(),
-    tipo: String(tipo).trim(),
-    secciones: listaSecciones,
-    categoria: normalizeText(categoria) || '',
+    categorias: listaCategorias,
+    etiqueta: normalizeText(etiqueta) || '',
     nombre: String(nombre).trim(),
     direccion: normalizeText(direccion) || '',
     valoracion: parseIntegerField(valoracion ?? 4, 'valoracion', { min: 1, max: 5 }),
@@ -99,6 +93,20 @@ export function normalizePlacePayload(body) {
     foto: normalizeText(foto) || '',
     plan: normalizeText(plan) || '',
   };
+}
+
+// Categoría del mapa (filtro del buscador). El "id" es el identificador que
+// guardan los lugares: si no se indica, se crea a partir del nombre ("Teatro y música" -> "teatro-y-musica").
+export function normalizeCategoryPayload(body) {
+  const { id, nombre, color } = body;
+  if (!nombre) throw new Error('El campo "nombre" es obligatorio');
+  const slug = normalizeTextNoAccents(normalizeText(id) || nombre)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!slug) throw new Error('El identificador solo puede tener letras, números y guiones');
+  const hex = String(color || '').trim().toLowerCase();
+  if (!/^#[0-9a-f]{6}$/.test(hex)) throw new Error('El color debe tener el formato #rrggbb');
+  return { id: slug, nombre: String(nombre).trim(), color: hex };
 }
 
 export function normalizeProfilePayload(body) {
@@ -132,6 +140,21 @@ export function normalizeActivityPayload(body) {
     lugar: String(lugar).trim(),
     titulo: String(titulo).trim(),
     descripcion: normalizeText(descripcion) || '',
+    web: normalizeText(web) || '',
+    foto: normalizeText(foto) || '',
+  };
+}
+
+// Cafeterías del carrusel de la portada
+export function normalizeCafePayload(body) {
+  const { id, nombre, web, foto } = body;
+  if (!nombre) throw new Error('El campo "nombre" es obligatorio');
+  if (!isValidUrlOrPath(web) || !isValidUrlOrPath(foto)) {
+    throw new Error('Las URLs de "web" o "foto" no son válidas');
+  }
+  return {
+    id: normalizeText(id) || crypto.randomUUID(),
+    nombre: String(nombre).trim(),
     web: normalizeText(web) || '',
     foto: normalizeText(foto) || '',
   };

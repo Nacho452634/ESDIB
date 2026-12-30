@@ -1,25 +1,50 @@
-// Rutas públicas de Cafè Pendent: actividades, cafeterías, perfiles, lugares y feed
+// Rutas públicas de Cafè Pendent: actividades, cafeterías, perfiles, lugares, categorías y feed
 import { Router } from 'express';
-import { activities, cafes, profiles, places, feed } from '../../data/seed.js';
-import { deleteCatalogItem, getCatalog } from '../catalogo.js';
+import { activities, cafes, categories, profiles, places, feed } from '../../data/seed.js';
+import {
+  asegurarSemilla, createCatalogItem, deleteCatalogItem, getCatalog, updateCatalogItem,
+} from '../catalogo.js';
 import { getDb, requireDb } from '../db.js';
 import {
   normalizeActivityPayload,
+  normalizeCafePayload,
+  normalizeCategoryPayload,
   normalizeFeedPayload,
   normalizePlacePayload,
   normalizeProfilePayload,
   normalizeTextNoAccents,
 } from '../validacion.js';
 
-// Filtros de /api/places: ?tipo=cafeteria y ?q=texto
-function filtrarLugares(items, { tipo, q }) {
-  const t = String(tipo || '').trim().toLowerCase();
+// Error con código HTTP, para responder 400/409 desde las comprobaciones
+const errorHttp = (status, message) => Object.assign(new Error(message), { status });
+
+// Filtros de /api/places: ?categoria=cultura y ?q=texto
+function filtrarLugares(items, { categoria, q }) {
+  const cat = String(categoria || '').trim().toLowerCase();
   const texto = normalizeTextNoAccents(q).trim();
-  return items.filter((p) => (!t || String(p.tipo || '').toLowerCase() === t)
-    && (!texto || normalizeTextNoAccents(`${p.nombre} ${p.direccion} ${p.categoria || ''}`).includes(texto)));
+  return items.filter((p) => (!cat || (p.categorias || []).includes(cat))
+    && (!texto || normalizeTextNoAccents(`${p.nombre} ${p.direccion} ${p.etiqueta || ''}`).includes(texto)));
 }
 
-// Cada recurso tiene GET (público), POST y DELETE (con contraseña)
+// Un lugar solo puede usar categorías que existan en la colección "categorias"
+async function comprobarCategoriasDeLugar(datos) {
+  const existentes = new Set((await getCatalog('categorias', categories)).map((c) => c.id));
+  const desconocidas = datos.categorias.filter((c) => !existentes.has(c));
+  if (desconocidas.length) {
+    throw errorHttp(400, `Estas categorías no existen: ${desconocidas.join(', ')}. Créalas antes en "Categorías del mapa".`);
+  }
+}
+
+// No se puede borrar una categoría mientras algún lugar la use
+async function comprobarCategoriaSinUso(id) {
+  await asegurarSemilla('lugares', places);
+  const enUso = await getDb().collection('lugares').countDocuments({ categorias: id });
+  if (enUso) {
+    throw errorHttp(409, `No se puede borrar: ${enUso} lugar(es) usan esta categoría. Cámbialos de categoría antes.`);
+  }
+}
+
+// Cada recurso tiene GET (público) y POST, PUT y DELETE (con contraseña)
 const RECURSOS = [
   {
     ruta: 'activities',
@@ -38,6 +63,15 @@ const RECURSOS = [
     noEncontrado: 'Perfil no encontrado',
   },
   {
+    ruta: 'categorias',
+    coleccion: 'categorias',
+    semilla: categories,
+    normalizar: normalizeCategoryPayload,
+    nombre: 'categoría',
+    noEncontrado: 'Categoría no encontrada',
+    antesDeBorrar: comprobarCategoriaSinUso,
+  },
+  {
     ruta: 'places',
     coleccion: 'lugares',
     semilla: places,
@@ -45,6 +79,7 @@ const RECURSOS = [
     nombre: 'lugar',
     noEncontrado: 'Lugar no encontrado',
     filtrar: filtrarLugares,
+    comprobar: comprobarCategoriasDeLugar,
   },
   {
     ruta: 'feed',
@@ -53,13 +88,24 @@ const RECURSOS = [
     normalizar: normalizeFeedPayload,
     nombre: 'publicación',
     noEncontrado: 'Publicación no encontrada',
-    orden: { sort: { creadoEn: -1, _id: -1 }, extrasFirst: true },
+    // Lo más nuevo primero; las del catálogo inicial, en su orden
+    orden: { sort: { creadoEn: -1, order: 1, _id: -1 } },
+  },
+  {
+    ruta: 'cafes',
+    coleccion: 'cafeterias',
+    semilla: cafes,
+    normalizar: normalizeCafePayload,
+    nombre: 'cafetería',
+    noEncontrado: 'Cafetería no encontrada',
   },
 ];
 
 const router = Router();
 
-for (const { ruta, coleccion, semilla, normalizar, nombre, noEncontrado, filtrar, orden } of RECURSOS) {
+for (const recurso of RECURSOS) {
+  const { ruta, coleccion, semilla, normalizar, nombre, noEncontrado, filtrar, orden, comprobar, antesDeBorrar } = recurso;
+
   router.get(`/${ruta}`, async (req, res) => {
     const items = await getCatalog(coleccion, semilla, orden);
     return res.json(filtrar ? filtrar(items, req.query) : items);
@@ -67,26 +113,41 @@ for (const { ruta, coleccion, semilla, normalizar, nombre, noEncontrado, filtrar
 
   router.post(`/${ruta}`, requireDb, async (req, res) => {
     try {
-      const doc = { ...normalizar(req.body), creadoEn: new Date() };
-      const result = await getDb().collection(coleccion).insertOne(doc);
-      return res.status(201).json({ _id: result.insertedId, ...doc });
+      const datos = normalizar(req.body);
+      if (comprobar) await comprobar(datos);
+      await asegurarSemilla(coleccion, semilla);
+      return res.status(201).json(await createCatalogItem(coleccion, datos));
     } catch (err) {
-      return res.status(400).json({ error: err.message || `Error al crear ${nombre}` });
+      return res.status(err.status || 400).json({ error: err.message || `Error al crear ${nombre}` });
+    }
+  });
+
+  router.put(`/${ruta}/:id`, requireDb, async (req, res) => {
+    try {
+      // El id de la URL manda: así no se puede "cambiar" el id al editar
+      const datos = normalizar({ ...req.body, id: req.params.id });
+      if (comprobar) await comprobar(datos);
+      await asegurarSemilla(coleccion, semilla);
+      const actualizado = await updateCatalogItem(coleccion, req.params.id, datos);
+      if (!actualizado) return res.status(404).json({ error: noEncontrado });
+      return res.json(actualizado);
+    } catch (err) {
+      return res.status(err.status || 400).json({ error: err.message || `Error al editar ${nombre}` });
     }
   });
 
   router.delete(`/${ruta}/:id`, requireDb, async (req, res) => {
     try {
-      const borrado = await deleteCatalogItem(coleccion, semilla, req.params.id);
+      await asegurarSemilla(coleccion, semilla);
+      if (antesDeBorrar) await antesDeBorrar(req.params.id);
+      const borrado = await deleteCatalogItem(coleccion, req.params.id);
       if (!borrado) return res.status(404).json({ error: noEncontrado });
       return res.json({ ok: true });
     } catch (err) {
+      if (err.status) return res.status(err.status).json({ error: err.message });
       return res.status(500).json({ error: `Error al eliminar ${nombre}` });
     }
   });
 }
-
-// Las cafeterías de la portada son de solo lectura
-router.get('/cafes', async (req, res) => res.json(await getCatalog('cafeterias', cafes)));
 
 export default router;

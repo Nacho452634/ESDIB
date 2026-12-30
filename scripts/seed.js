@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
-import { activities, cafes, profiles, places, feed } from '../data/seed.js';
+import { activities, cafes, categories, profiles, places, feed } from '../data/seed.js';
+import { cargarSemilla } from '../src/catalogo.js';
 
 dotenv.config();
 
@@ -16,6 +17,7 @@ const collections = [
   { name: 'actividades', items: activities },
   { name: 'cafeterias', items: cafes },
   { name: 'perfiles', items: profiles },
+  { name: 'categorias', items: categories },
   { name: 'lugares', items: places },
   { name: 'publicaciones', items: feed },
 ];
@@ -27,17 +29,10 @@ async function run() {
     const db = client.db(MONGODB_DB);
     console.log(`✅ Conectado a MongoDB (${MONGODB_DB})`);
 
+    // Solo añade los que falten (por "id"): no toca lo editado desde el panel.
+    // Ojo: lo que se haya BORRADO desde el panel vuelve a aparecer si se ejecuta otra vez.
     for (const { name, items } of collections) {
-      const col = db.collection(name);
-      let inserted = 0;
-      for (const [index, item] of items.entries()) {
-        const res = await col.updateOne(
-          { id: item.id },
-          { $setOnInsert: { ...item, order: index, creadoEn: new Date() } },
-          { upsert: true }
-        );
-        if (res.upsertedCount > 0) inserted += 1;
-      }
+      const inserted = await cargarSemilla(db, name, items);
       console.log(`• ${name}: ${inserted} nuevos (${items.length} en catálogo)`);
     }
     console.log('🌱 Carga inicial completada.');

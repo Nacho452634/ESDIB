@@ -68,7 +68,10 @@
   async function sincronizar(url, locales, pintar) {
     const remotos = await fetchApiJson(url);
     if (!remotos) return;
-    const iguales = remotos.length === locales.length && remotos.every((r, i) => r.id === locales[i].id);
+    // Se compara el contenido (no solo los id): así se ve lo editado desde el panel.
+    // Los campos internos de MongoDB no cuentan.
+    const limpio = ({ _id, order, creadoEn, editadoEn, ...resto }) => JSON.stringify(resto);
+    const iguales = remotos.length === locales.length && remotos.every((r, i) => limpio(r) === limpio(locales[i]));
     if (!iguales) pintar(remotos);
   }
 
