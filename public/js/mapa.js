@@ -8,7 +8,7 @@
   'use strict';
 
   const { $, $$, esc, fondo, sincronizar } = window.CP;
-  let { places } = window.CP_DATA;
+  let { places, activities } = window.CP_DATA;
   let categorias = window.CP_DATA.categories || [];
   const mapEl = $('#map');
   const listEl = $('#places');
@@ -21,6 +21,11 @@
      p. ej. compras y cine); la primera decide el color del marcador.       */
   const categoriasDe = (p) => (Array.isArray(p.categorias) ? p.categorias : []);
   const colorOf = (p) => (categorias.find((c) => c.id === categoriasDe(p)[0]) || { color: '#e4572e' }).color;
+
+  // Títulos de lo que se puede hacer ahora en cada lugar, sin lo caducado
+  let catalogo = window.CPVigencia.porLugar(places, activities);
+  const planesDe = (p) => (catalogo.find((l) => window.CPVigencia.igual(l.nombre, p.nombre))?.actividades || []).map((a) => a.titulo);
+  const MAX_ENLACES = 3;
 
   let filter = 'todo';
   let query = '';
@@ -65,9 +70,12 @@
       const web = p.web ? `<br><a href="${esc(p.web)}" target="_blank" rel="noopener">Ver web</a>` : '';
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.lat},${p.lng}`)}`;
       const sep = web ? ' · ' : '<br>';
-      const join = p.plan
-        ? `<br><a class="popup__join" href="formulario.html?lugar=${encodeURIComponent(p.nombre)}&amp;actividad=${encodeURIComponent(p.plan)}">Apuntarme: ${esc(p.plan)}</a>`
-        : '';
+      const planes = planesDe(p);
+      const form = `formulario.html?lugar=${encodeURIComponent(p.nombre)}`;
+      const join = planes.slice(0, MAX_ENLACES)
+        .map((plan) => `<br><a class="popup__join" href="${form}&amp;actividad=${encodeURIComponent(plan)}">Apuntarme: ${esc(plan)}</a>`)
+        .concat(planes.length > MAX_ENLACES ? `<br><a class="popup__join" href="${form}">Ver las ${planes.length} actividades</a>` : '')
+        .join('');
       markers[p.id] = L.marker([p.lat, p.lng], { icon, title: p.nombre, alt: p.nombre })
         .bindPopup(`<strong>${esc(p.nombre)}</strong>${tag}<br>${esc(p.direccion)}${web}${sep}<a href="${esc(mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>${join}`, {
           autoPanPaddingTopLeft: [panelWidth() + 20, 90],
@@ -93,7 +101,7 @@
   function visible() {
     const q = norm(query.trim());
     return places.filter((p) => (filter === 'todo' || categoriasDe(p).includes(filter))
-      && (!q || norm(`${p.nombre} ${p.direccion} ${p.etiqueta || ''} ${p.plan || ''}`).includes(q)));
+      && (!q || norm(`${p.nombre} ${p.direccion} ${p.etiqueta || ''} ${planesDe(p).join(' ')}`).includes(q)));
   }
 
   function render() {
@@ -102,13 +110,15 @@
       listEl.innerHTML = '<p class="places__empty">No hemos encontrado ningún lugar con esa búsqueda.</p>';
     } else {
       listEl.innerHTML = list.map((p) => {
+        const planes = planesDe(p);
+        const plan = planes.length > 1 ? `${planes[0]} y ${planes.length - 1} más` : planes[0];
         const tag = p.etiqueta ? `<span class="place__tag">${esc(p.etiqueta)}</span>` : '';
         return `<article class="place${p.id === selected ? ' is-selected' : ''}" data-id="${esc(p.id)}">
           <div class="place__img media"${fondo(p.foto)} aria-hidden="true"></div>
           <div class="place__info">
             ${tag}
             <h3 class="place__name">${esc(p.nombre)}</h3>
-            ${p.plan ? `<p class="place__plan">${esc(p.plan)}</p>` : ''}
+            ${plan ? `<p class="place__plan">${esc(plan)}</p>` : ''}
             <p class="place__addr">${esc(p.direccion)}</p>
             ${stars(p.valoracion)}
             <button class="place__btn" type="button" data-id="${esc(p.id)}">Ver detalles</button>
@@ -205,6 +215,7 @@
   render();
 
   const repintar = () => {
+    catalogo = window.CPVigencia.porLugar(places, activities);
     renderChips();
     rebuildMarkers();
     render();
@@ -215,6 +226,10 @@
   });
   sincronizar('/api/places', places, (remotos) => {
     places = remotos;
+    repintar();
+  });
+  sincronizar('/api/activities', activities, (remotas) => {
+    activities = remotas;
     repintar();
   });
 })();

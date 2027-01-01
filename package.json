@@ -12,19 +12,27 @@
     "start": "node server.js",
     "seed": "node scripts/seed.js",
     "datos": "node scripts/generar-datos.js",
+    "agenda": "node scripts/agenda.js",
+    "test": "node --test \"tests/*.test.js\"",
     "migrar": "node scripts/migrar-categorias.js"
   },
   "nodemonConfig": {
-    "watch": ["server.js", "src", ".env"],
+    "watch": [
+      "server.js",
+      "src",
+      ".env"
+    ],
     "ext": "js,json,env",
-    "ignore": ["public/*", "node_modules/*"]
+    "ignore": [
+      "public/*",
+      "node_modules/*"
+    ]
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@azure/storage-blob": "^12.34.0",
-    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^8.3.0",

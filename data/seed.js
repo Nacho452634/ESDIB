@@ -8,7 +8,10 @@
    Autoría y licencia de las fotos: public/creditos.html
    ========================================================= */
 
-export const activities = [
+import { agenda } from './agenda.js';
+
+// Actividades fijas. Las que tienen fecha de caducidad propia están en data/agenda.js
+const fijas = [
   {
     id: 'caixaforum-dinosaurios',
     categoria: 'Exposición',
@@ -17,6 +20,8 @@ export const activities = [
     descripcion: 'Visitaremos la exposición Dinosaurios de la Patagonia para descubrir fósiles y esqueletos prehistóricos mientras compartimos curiosidades entre generaciones.',
     web: 'https://caixaforum.org/es/palma',
     foto: 'img/actividades/dinosaurios.jpg',
+    fechaInicio: '2026-11-26',
+    fechaFin: '2027-10-03',
     order: 0,
   },
   {
@@ -27,6 +32,8 @@ export const activities = [
     descripcion: 'Recorreremos la exposición de Luis Camnitzer para descubrir cómo el arte y el lenguaje despiertan nuevas miradas y conversaciones compartidas.',
     web: 'https://www.esbaluard.org',
     foto: 'img/sitios/es-baluard.jpg',
+    fechaInicio: '2026-11-04',
+    fechaFin: '2027-01-17',
     order: 1,
   },
   {
@@ -34,9 +41,13 @@ export const activities = [
     categoria: 'Taller',
     lugar: 'Centre Flassaders',
     titulo: 'Entre hilos y recuerdos',
-    descripcion: 'Un taller gratuito de croché abierto a todas las edades. Aprenderemos puntos básicos, trucos de ganchillo y disfrutaremos de una mañana de conversación.',
+    descripcion: 'Un taller gratuito de croché abierto a todas las edades. Aprenderemos puntos básicos, trucos de ganchillo y disfrutaremos de una tarde de conversación.',
     web: 'https://www.flassaders.org',
     foto: 'img/sitios/croche.jpg',
+    // Curso 2026-27: jueves de 17 a 18.30 h
+    fechaInicio: '2026-10-01',
+    fechaFin: '2027-06-17',
+    dias: ['jueves'],
     order: 2,
   },
   {
@@ -47,6 +58,8 @@ export const activities = [
     descripcion: 'Asistiremos juntos a una función en el histórico teatro de la calle de la Riera y cerraremos la tarde comentando la obra con un café cerca.',
     web: 'https://www.teatreprincipal.com',
     foto: 'img/sitios/teatre-principal.jpg',
+    // Última función anunciada de la temporada
+    fechaFin: '2027-06-20',
     order: 3,
   },
   {
@@ -57,6 +70,8 @@ export const activities = [
     descripcion: 'Una sesión cercana de comedia y teatro contemporáneo en la plaza de Miquel Maura para reír, compartir impresiones y descubrir talento local.',
     web: 'https://www.teatreprincipal.com',
     foto: 'img/sitios/teatro-telon.jpg',
+    // Última función anunciada
+    fechaFin: '2027-03-12',
     order: 4,
   },
   {
@@ -67,6 +82,8 @@ export const activities = [
     descripcion: 'Viviremos el ambiente de un partido en Palma compartiendo bufanda, recuerdos de otras temporadas y mucha emoción en la grada.',
     web: 'https://www.rcdmallorca.es',
     foto: 'img/sitios/son-moix-partit.jpg',
+    // Aproximada: la liga termina en mayo de 2027
+    fechaFin: '2027-05-31',
     order: 5,
   },
   {
@@ -77,6 +94,8 @@ export const activities = [
     descripcion: 'Una velada musical en el Paseo Marítimo con jazz y música clásica para escuchar en compañía y charlar antes y después del concierto.',
     web: 'https://auditoriumpalma.com',
     foto: 'img/sitios/concierto.jpg',
+    // Último concierto anunciado de la temporada
+    fechaFin: '2027-05-06',
     order: 6,
   },
   {
@@ -160,6 +179,8 @@ export const activities = [
     order: 14,
   },
 ];
+
+export const activities = [...fijas, ...agenda];
 
 export const cafes = [
   { id: 'arabay', nombre: 'Arabay Coffee', web: 'https://www.google.com/maps/search/?api=1&query=Arabay+Coffee+Carrer+del+Sindicat+5+Palma', foto: 'img/lugares/cafe-arabay.jpg', order: 0 },

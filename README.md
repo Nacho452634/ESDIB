@@ -10,7 +10,9 @@ npm install
 npm run dev
 ```
 
-La web queda en <http://localhost:4000>. Sin base de datos también funciona: muestra
+La web queda en <http://localhost:4000> y el panel en <http://localhost:4000/admin.html>.
+No la abras con Live Server (puerto 5500): solo sirve los archivos, sin la API, y ni el
+panel ni el formulario funcionan. Sin base de datos también funciona: muestra
 el catálogo de `data/seed.js`, pero no se pueden enviar inscripciones.
 
 Para conectar con MongoDB, copia `.env.example` como `.env` y rellena los valores.
@@ -40,6 +42,28 @@ curl -u admin:CONTRASEÑA -F files=@foto.jpg -F descripcion="Taller de cocina" h
 La respuesta incluye `ruta` (`/api/fotos/<id>`): úsala como campo `foto` al crear una
 actividad, un perfil, un lugar o una publicación.
 
+## Fechas de las actividades
+
+En el panel, cada actividad puede tener primer día, último día y días de la semana:
+
+| Ejemplo | Qué rellenar |
+| --- | --- |
+| Obra de teatro o exposición | Primer y último día |
+| Mercadillo semanal | Solo los días de la semana |
+| Mirador, museo… | Nada: es permanente |
+
+Al pasar el último día deja de verse en la portada, el mapa y el formulario, y el servidor
+no acepta más inscripciones. En el panel sigue saliendo como "caducada": para repetirla,
+cambia las fechas. El lugar debe escribirse igual que en "Lugares del mapa". La regla está
+en `public/js/vigencia.js`.
+
+### Varias actividades en un mismo lugar
+
+El segundo desplegable del formulario muestra todas las actividades vigentes del lugar elegido.
+Para añadir otra, crea en el panel una actividad con el mismo lugar. Si son muchas, añádelas
+a `data/agenda.js` y ejecuta `npm run agenda` (con `-- --probar` solo enseña lo que haría)
+y después `npm run datos`. En la portada sale una tarjeta por lugar, con la que antes termina.
+
 ## Cambiar contenidos
 
 1. Edita `data/seed.js` (actividades, perfiles, lugares, feed).
@@ -59,8 +83,11 @@ src/                 Código del servidor
   catalogo.js        Mezcla data/seed.js con MongoDB
   almacenamiento.js  Azure Blob Storage
   rutas/             Rutas de la API
+  limite.js          Límite de intentos y envíos por IP
 data/seed.js         Contenidos de la web
-scripts/             Tareas (npm run datos, npm run seed)
+data/agenda.js       Actividades con fecha
+tests/               Comprobaciones (npm test)
+scripts/             Tareas (npm run datos, npm run agenda, npm run seed)
 public/              Web: HTML, css/, js/ e img/
 ```
 

@@ -1,5 +1,8 @@
 // Validación y limpieza de los datos que llegan a la API
 import crypto from 'node:crypto';
+import '../public/js/vigencia.js';
+
+const DIAS_VALIDOS = globalThis.CPVigencia.DIAS.map(([id]) => id);
 
 
 // ===== Utilidades =====
@@ -27,6 +30,17 @@ function parseDateField(value, fieldName) {
   return d;
 }
 
+// Día sin hora, como texto 'AAAA-MM-DD' (vacío si no se indica)
+function parseDayField(value, fieldName) {
+  const s = normalizeText(value);
+  if (!s) return '';
+  const d = new Date(`${s}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s) {
+    throw new Error(`El campo "${fieldName}" debe ser una fecha válida (AAAA-MM-DD)`);
+  }
+  return s;
+}
+
 export function normalizeText(value) {
   if (value === undefined || value === null) return null;
   const s = String(value).trim();
@@ -48,7 +62,9 @@ function isValidUrlOrPath(value) {
 // ===== Un normalizador por tipo de documento =====
 export function normalizeInscripcionPayload(body) {
   const { nombre, edad, intereses, lugar, actividad, disponibilidad, gmail, telefono } = body;
-  if (!nombre || !gmail) throw new Error('Los campos "nombre" y "gmail" son obligatorios');
+  const obligatorios = { nombre, edad, lugar, actividad, disponibilidad, gmail, telefono };
+  const faltan = Object.keys(obligatorios).filter((k) => !normalizeText(obligatorios[k]));
+  if (faltan.length) throw new Error(`Faltan campos obligatorios: ${faltan.join(', ')}`);
   const email = String(gmail).trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('El campo "gmail" no es un correo válido');
@@ -129,16 +145,27 @@ export function normalizeProfilePayload(body) {
 }
 
 export function normalizeActivityPayload(body) {
-  const { id, categoria, lugar, titulo, descripcion, web, foto } = body;
+  const { id, categoria, lugar, titulo, descripcion, web, foto, fechaInicio, fechaFin, dias } = body;
   if (!lugar || !titulo) throw new Error('Los campos "lugar" y "titulo" son obligatorios');
   if (!isValidUrlOrPath(web) || !isValidUrlOrPath(foto)) {
     throw new Error('Las URLs de "web" o "foto" no son válidas');
+  }
+  // Fechas de la actividad: qué significan está en public/js/vigencia.js
+  const inicio = parseDayField(fechaInicio, 'fechaInicio');
+  const fin = parseDayField(fechaFin, 'fechaFin');
+  if (inicio && fin && fin < inicio) throw new Error('El último día no puede ser anterior al primero');
+  const listaDias = [...new Set([].concat(dias ?? []).filter(Boolean))];
+  if (listaDias.some((d) => !DIAS_VALIDOS.includes(d))) {
+    throw new Error(`Los días deben ser: ${DIAS_VALIDOS.join(', ')}`);
   }
   return {
     id: normalizeText(id) || crypto.randomUUID(),
     categoria: normalizeText(categoria) || '',
     lugar: String(lugar).trim(),
     titulo: String(titulo).trim(),
+    fechaInicio: inicio,
+    fechaFin: fin,
+    dias: listaDias,
     descripcion: normalizeText(descripcion) || '',
     web: normalizeText(web) || '',
     foto: normalizeText(foto) || '',

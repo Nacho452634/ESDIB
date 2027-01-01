@@ -2,6 +2,10 @@
 import crypto from 'node:crypto';
 import helmet from 'helmet';
 import { FORM_PASSWORD } from './config.js';
+import { crearLimite } from './limite.js';
+
+// Contraseñas incorrectas permitidas por IP
+const intentos = crearLimite({ max: 10, minutos: 15 });
 
 export const cabeceras = helmet({
   contentSecurityPolicy: {
@@ -44,9 +48,13 @@ function requiereClave(req, res, next) {
       clave = texto.slice(texto.indexOf(':') + 1);
     }
   }
+  if (clave !== undefined && intentos.superado(req)) {
+    return res.status(429).json({ error: 'Demasiados intentos. Espera 15 minutos y vuelve a probar.' });
+  }
   if (FORM_PASSWORD && clave !== undefined && igualSeguro(clave, FORM_PASSWORD)) {
     return next();
   }
+  if (clave !== undefined) intentos.sumar(req);
   if (claveCabecera === undefined) {
     res.set('WWW-Authenticate', 'Basic realm="Cafe Pendent", charset="UTF-8"');
   }

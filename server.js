@@ -2,7 +2,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import cors from 'cors';
 import morgan from 'morgan';
 import multer from 'multer';
 import { avisarConfiguracionIncompleta, port } from './src/config.js';
@@ -20,7 +19,6 @@ avisarConfiguracionIncompleta();
 
 // ===== Middlewares =====
 app.use(cabeceras);
-app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));

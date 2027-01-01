@@ -566,6 +566,20 @@ h4 {
   margin-bottom: .55rem;
 }
 
+.activity__when {
+  margin-bottom: .55rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--coral-dark);
+}
+
+.activity__more {
+  display: inline-block;
+  margin-top: .5rem;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
 .activity__text {
   font-size: clamp(.85rem, 1.05vw, 1rem);
   color: var(--wine);
@@ -1411,6 +1425,35 @@ input[type="date"].field {
 
 input[type="date"].field:not(:focus):invalid {
   color: #c4a9ad;
+}
+
+select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23793c44' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 16px center / 16px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+select.field:invalid,
+select.field:disabled {
+  color: #c4a9ad;
+}
+
+select.field:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+select.field option {
+  color: var(--wine);
+}
+
+.form__hint {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--coral-dark);
 }
 
 .form-error {

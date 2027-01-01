@@ -50,15 +50,19 @@
             <div class="form__row">
               <div>
                 <label class="sr-only" for="f-lugar">Lugar</label>
-                <input class="field" id="f-lugar" name="lugar" type="text" list="lista-lugares" placeholder="Lugar" required>
-                <datalist id="lista-lugares"></datalist>
+                <select class="field" id="f-lugar" name="lugar" required>
+                  <option value="">Lugar</option>
+                </select>
               </div>
               <div>
-                <label class="sr-only" for="f-actividad">Actividad</label>
-                <input class="field" id="f-actividad" name="actividad" type="text" list="lista-actividades" placeholder="Actividad" required>
-                <datalist id="lista-actividades"></datalist>
+                <label class="sr-only" for="f-actividad">Actividad en ese lugar</label>
+                <select class="field" id="f-actividad" name="actividad" required disabled>
+                  <option value="">Elige antes un lugar</option>
+                </select>
               </div>
             </div>
+            <p class="form__hint" id="actividad-aviso" role="status" hidden></p>
+            <noscript><p class="form-error">Para elegir lugar y actividad tienes que activar JavaScript.</p></noscript>
 
             <h2 class="form__label">Disponibilidad</h2>
             <label class="sr-only" for="f-fecha">Fecha de disponibilidad</label>
@@ -126,6 +130,7 @@
 
   <script src="vendor/lenis.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/vigencia.js"></script>
   <script src="js/main.js"></script>
   <script src="js/formulario.js"></script>
 </body>

@@ -20,6 +20,12 @@
   // Categorías del mapa (colección "categorias"): se cargan de la API al abrir
   // las pestañas de lugares y categorías, así siempre son las que hay en MongoDB.
   let categoriasMapa = [];
+  // Lugares del mapa, para sugerirlos al escribir el lugar de una actividad
+  let lugaresMapa = [];
+  // Inscripciones, para contar cuánta gente se ha apuntado a cada actividad
+  let inscritos = [];
+  const { DIAS, vigente, cuando, igual } = window.CPVigencia;
+  const apuntados = (a) => inscritos.filter((i) => igual(i.lugar, a.lugar) && igual(i.actividad, a.titulo)).length;
   const nombreCategoria = (id) => categoriasMapa.find((c) => c.id === id)?.nombre || id;
 
   const SECCIONES = {
@@ -58,13 +64,16 @@
     activities: {
       titulo: 'Actividades',
       singular: 'actividad',
-      ayuda: 'Actividades de la portada a las que la gente se puede apuntar.',
+      ayuda: 'Actividades a las que la gente se puede apuntar. Al pasar la fecha de fin dejan de verse en la web, pero siguen aquí: cambia las fechas para volver a publicarlas.',
       api: '/api/activities',
-      columnas: [['titulo', 'Título'], ['lugar', 'Lugar'], ['categoria', 'Categoría']],
+      columnas: [['titulo', 'Título'], ['lugar', 'Lugar'], ['categoria', 'Categoría'], ['cuando', 'Cuándo'], ['apuntados', 'Apuntados']],
       campos: [
         { name: 'titulo', label: 'Título', required: true },
-        { name: 'lugar', label: 'Lugar', required: true },
+        { name: 'lugar', label: 'Lugar (igual que en el mapa)', required: true, sugerencias: () => lugaresMapa.map((p) => p.nombre) },
         { name: 'categoria', label: 'Categoría', placeholder: 'Ej.: Exposición, Taller…' },
+        { name: 'fechaInicio', label: 'Primer día (opcional)', type: 'date' },
+        { name: 'fechaFin', label: 'Último día (vacío = no caduca)', type: 'date' },
+        { name: 'dias', label: 'Solo estos días de la semana (ninguno = todos)', type: 'checks', options: DIAS },
         { name: 'descripcion', label: 'Descripción', type: 'textarea' },
         { name: 'web', label: 'Web', placeholder: 'https://…' },
         { name: 'foto', label: 'Foto', type: 'foto' },
@@ -205,6 +214,9 @@
     try {
       const res = await fetch('/api/admin/comprobar', { headers: { 'X-Clave-Formulario': intento } });
       if (res.status === 401) throw new Error('Contraseña incorrecta');
+      // Live Server y similares solo sirven los archivos, sin la API
+      if (res.status === 404) throw new Error('Esta página no la está sirviendo el backend. Ejecuta "npm run dev" y entra en http://localhost:4000/admin.html');
+      if (res.status === 429) throw new Error('Demasiados intentos. Espera 15 minutos y vuelve a probar.');
       if (!res.ok) throw new Error('No se ha podido conectar con el servidor');
       clave = intento;
       guardarClave(clave);
@@ -243,11 +255,13 @@
     $('#seccion-ayuda').textContent = s.ayuda;
     $('#boton-nuevo').hidden = Boolean(s.soloLectura);
     $('#form-subida').hidden = id !== 'fotos';
+    $('#boton-csv').hidden = id !== 'inscripciones';
     $('#buscador').value = '';
     aviso($('#seccion-error'), '');
     $('#lista').innerHTML = '<p class="vacio">Cargando…</p>';
     try {
       if (id === 'places') categoriasMapa = await api('/api/categorias');
+      if (id === 'activities') [lugaresMapa, inscritos] = await Promise.all([api('/api/places'), api('/api/inscripciones')]);
       items = await api(s.api);
       if (id === 'categorias') categoriasMapa = items;
       pintarLista();
@@ -268,7 +282,9 @@
   function pintarLista() {
     const s = SECCIONES[seccionActual];
     const q = $('#buscador').value.trim().toLowerCase();
-    const visibles = items.filter((it) => !q || JSON.stringify(it).toLowerCase().includes(q));
+    // En actividades también se puede buscar "caducada" o "vigente"
+    const estado = (it) => (seccionActual === 'activities' ? `${cuando(it)} ${vigente(it) ? 'vigente' : 'caducada'}` : '');
+    const visibles = items.filter((it) => !q || `${JSON.stringify(it)} ${estado(it)}`.toLowerCase().includes(q));
 
     if (!visibles.length) {
       $('#lista').innerHTML = `<p class="vacio">${q ? 'No hay resultados para esa búsqueda.' : 'Todavía no hay nada aquí.'}</p>`;
@@ -296,6 +312,8 @@
       const id = idDe(it, s);
       const celdas = s.columnas.map(([k]) => {
         if (k === 'categorias') return `<td>${esc(textoCelda((it.categorias || []).map(nombreCategoria)))}</td>`;
+        if (k === 'apuntados') return `<td>${apuntados(it)}</td>`;
+        if (k === 'cuando') return `<td>${esc(cuando(it) || 'Siempre')}${vigente(it) ? '' : ' <span class="etiqueta">caducada</span>'}</td>`;
         if (k === 'color') return `<td><span class="muestra" style="background:${esc(it.color)}"></span> ${esc(it.color)}</td>`;
         return `<td>${esc(textoCelda(it[k]))}</td>`;
       }).join('');
@@ -315,6 +333,22 @@
   }
 
   $('#buscador').addEventListener('input', pintarLista);
+
+  // Descarga las inscripciones en CSV, con ";" y BOM para que Excel en español lo abra bien
+  $('#boton-csv').addEventListener('click', () => {
+    const { columnas } = SECCIONES.inscripciones;
+    const celda = (v) => {
+      let t = v === null || v === undefined ? '' : textoCelda(v);
+      // Lo escribe cualquiera desde el formulario: que Excel no lo ejecute como fórmula
+      if (/^[=+\-@\t\r]/.test(t) && !/^\+[\d\s]+$/.test(t)) t = `'${t}`;
+      return `"${t.replace(/"/g, '""')}"`;
+    };
+    const filas = [columnas.map(([, t]) => celda(t)), ...items.map((it) => columnas.map(([k]) => celda(it[k])))];
+    const url = URL.createObjectURL(new Blob(['\ufeff' + filas.map((f) => f.join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'inscripciones.csv' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
 
   $('#lista').addEventListener('click', async (e) => {
     const s = SECCIONES[seccionActual];
@@ -406,7 +440,10 @@
       default: {
         const tipo = c.type || 'text';
         const extra = `${c.min !== undefined ? ` min="${c.min}"` : ''}${c.max !== undefined ? ` max="${c.max}"` : ''}`;
-        return `<div class="grupo">${etiqueta}<input class="campo" id="${id}" name="${c.name}" type="${tipo}" value="${esc(valor)}"${req}${ph}${extra}></div>`;
+        const lista = c.sugerencias
+          ? `<datalist id="${id}-lista">${c.sugerencias().map((v) => `<option value="${esc(v)}"></option>`).join('')}</datalist>`
+          : '';
+        return `<div class="grupo">${etiqueta}<input class="campo" id="${id}" name="${c.name}" type="${tipo}" value="${esc(valor)}"${req}${ph}${extra}${lista ? ` list="${id}-lista"` : ''}>${lista}</div>`;
       }
     }
   }

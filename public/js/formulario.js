@@ -1,34 +1,98 @@
 /* =========================================================
    CAFÈ PENDENT · Formulario de inscripción
-   - Rellena Lugar y Actividad si vienes del botón de una actividad
+   - Lugar: primer desplegable. Actividad: lo que se puede hacer en ese lugar
+   - No ofrece actividades caducadas (js/vigencia.js)
    - Valida y envía los datos al backend (POST /api/inscripciones)
    - Guarda una copia en el navegador para mostrarla en Perfil
    ========================================================= */
 (() => {
   'use strict';
 
-  const { $, esc, ls, KEY_REG } = window.CP;
+  const { $, esc, ls, sincronizar, KEY_REG } = window.CP;
+  const { porLugar, admite, cuando, proximaFecha, hoy } = window.CPVigencia;
   const form = $('#inscripcion');
   const page = $('#form-page');
   const done = $('#form-done');
   if (!form) return;
 
-  // Sugerencias de Lugar y Actividad a partir del catálogo
-  const { places = [], activities = [] } = window.CP_DATA || {};
-  const planes = places.filter((p) => p.plan);
-  const opciones = (valores) => [...new Set(valores)].map((v) => `<option value="${esc(v)}"></option>`).join('');
-  $('#lista-lugares').innerHTML = opciones([...planes.map((p) => p.nombre), ...activities.map((a) => a.lugar)]);
-  $('#lista-actividades').innerHTML = opciones([...activities.map((a) => a.titulo), ...planes.map((p) => p.plan)]);
+  /* ---------- Lugar, actividad y fecha ---------- */
+  const lugarEl = $('#f-lugar');
+  const actividadEl = $('#f-actividad');
+  const fechaEl = $('#f-fecha');
+  const avisoEl = $('#actividad-aviso');
+  let { places = [], activities = [] } = window.CP_DATA || {};
+  let catalogo = [];
 
   // Datos que llegan en la dirección: formulario.html?lugar=...&actividad=...
   const params = new URLSearchParams(window.location.search);
-  if (params.get('lugar')) $('#f-lugar').value = params.get('lugar');
-  if (params.get('actividad')) $('#f-actividad').value = params.get('actividad');
+  // Lo elegido se guarda aparte para no perderlo cuando llegan los datos de la API
+  const elegido = { lugar: params.get('lugar') || '', actividad: params.get('actividad') || '' };
 
-  // La fecha no puede ser anterior a hoy
-  const hoy = new Date();
-  const iso = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  $('#f-fecha').min = iso;
+  const opciones = (vacia, valores, textos = valores) => [`<option value="">${esc(vacia)}</option>`]
+    .concat(valores.map((v, i) => `<option value="${esc(v)}">${esc(textos[i])}</option>`)).join('');
+  const actividadesDe = (lugar) => catalogo.find((l) => l.nombre === lugar)?.actividades || [];
+  const fechasElegidas = () => actividadesDe(lugarEl.value).find((a) => a.titulo === actividadEl.value)?.fechas || [];
+
+  function avisar(texto) {
+    avisoEl.textContent = texto;
+    avisoEl.hidden = !texto;
+  }
+
+  // La fecha no puede ser anterior a hoy ni quedar fuera de las fechas de la actividad
+  function comprobarFecha() {
+    const fechas = fechasElegidas();
+    const vale = !fechaEl.value || !fechas.length || fechas.some((a) => admite(a, fechaEl.value));
+    fechaEl.setCustomValidity(vale ? '' : `Ese día no se hace esta actividad. ${fechas.map(cuando).join(' / ')}.`);
+  }
+
+  function pintarFecha() {
+    const fechas = fechasElegidas();
+    fechaEl.min = fechas.map((a) => proximaFecha(a)).sort()[0] || hoy();
+    // Solo hay último día si todas las fechas lo tienen
+    fechaEl.max = fechas.length && fechas.every((a) => a.fechaFin) ? fechas.map((a) => a.fechaFin).sort().at(-1) : '';
+    avisar(fechas.map(cuando).filter(Boolean).join(' / '));
+    comprobarFecha();
+  }
+
+  function pintarActividades() {
+    const titulos = actividadesDe(lugarEl.value).map((a) => a.titulo);
+    const conFecha = (a) => [a.titulo, a.fechas.map(cuando).filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
+    actividadEl.innerHTML = opciones(lugarEl.value ? 'Actividad' : 'Elige antes un lugar', titulos, actividadesDe(lugarEl.value).map(conFecha));
+    actividadEl.disabled = !lugarEl.value;
+    if (titulos.includes(elegido.actividad)) actividadEl.value = elegido.actividad;
+    else if (titulos.length === 1) [actividadEl.value] = titulos;
+    pintarFecha();
+  }
+
+  function pintarLugares() {
+    catalogo = porLugar(places, activities);
+    const nombres = catalogo.map((l) => l.nombre);
+    lugarEl.innerHTML = opciones('Lugar', nombres);
+    if (nombres.includes(elegido.lugar)) lugarEl.value = elegido.lugar;
+    pintarActividades();
+  }
+
+  lugarEl.addEventListener('change', () => {
+    elegido.lugar = lugarEl.value;
+    elegido.actividad = '';
+    pintarActividades();
+  });
+  actividadEl.addEventListener('change', () => {
+    elegido.actividad = actividadEl.value;
+    pintarFecha();
+  });
+  fechaEl.addEventListener('input', comprobarFecha);
+
+  pintarLugares();
+  Promise.all([
+    sincronizar('/api/places', places, (remotos) => { places = remotos; pintarLugares(); }),
+    sincronizar('/api/activities', activities, (remotas) => { activities = remotas; pintarLugares(); }),
+  ]).then(() => {
+    // Se llegó desde un enlace a una actividad que ya ha caducado o se ha borrado
+    if (elegido.actividad && !actividadesDe(elegido.lugar).some((a) => a.titulo === elegido.actividad)) {
+      avisar(`"${elegido.actividad}" ya no está disponible. Elige otra actividad.`);
+    }
+  });
 
   const fmtFecha = (v) => (v ? v.split('-').reverse().join('/') : '');
   const boton = $('#form-boton');
